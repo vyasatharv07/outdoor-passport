@@ -1,0 +1,417 @@
+{
+  "requests": {
+    "retrievedAt": "2026-12-26T01:49:58.027Z",
+    "crs": "EPSG:32611",
+    "projection": "+proj=utm +zone=11 +datum=WGS84 +units=m +no_defs",
+    "bounds": [
+      271634.8471360251,
+      4175104.71795926,
+      281634.8471360251,
+      4185104.71795926
+    ],
+    "requests": {
+      "elevation": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=271634.8471360251%2C4175104.71795926%2C281634.8471360251%2C4185104.71795926&bboxSR=32611&imageSR=32611&size=769%2C769&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&adjustAspectRatio=false&f=json",
+      "imagery": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=271634.8471360251%2C4175104.71795926%2C281634.8471360251%2C4185104.71795926&bboxSR=32611&imageSR=32611&size=4000%2C4000&format=jpg&pixelType=U8&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&adjustAspectRatio=false&f=json"
+    }
+  },
+  "elevation": [
+    {
+      "OBJECTID": 3793,
+      "Name": "n38w120",
+      "ProductName": "USGS_3DEP",
+      "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+      "Source": "USGS",
+      "Resolution_X": "2.77777777786999E-04",
+      "Resolution_Y": -0.000277777777786999,
+      "AcquisitionDate": 1697155200000,
+      "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/n38w120/USGS_1_n38w120.tif",
+      "title": "USGS 1 Arc Second n38w120 20240207"
+    },
+    {
+      "OBJECTID": 5607,
+      "Name": "n38w120",
+      "ProductName": "USGS_3DEP",
+      "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+      "Source": "USGS",
+      "Resolution_X": "9.25925926922017E-05",
+      "Resolution_Y": -0.00009259259269219641,
+      "AcquisitionDate": 1697155200000,
+      "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n38w120/USGS_13_n38w120.tif",
+      "title": "USGS 1/3 Arc Second n38w120 20240207"
+    },
+    {
+      "OBJECTID": 34046,
+      "Name": "CA_YosemiteNP_2019_D19",
+      "ProductName": "USGS_3DEP",
+      "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+      "Source": "USGS",
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": 1571788800000,
+      "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CA_YosemiteNP_2019_D19/TIFF/USGS_1M_11_x27y419_CA_YosemiteNP_2019_D19.tif",
+      "title": "USGS 1 Meter 11 x27y419 CA_YosemiteNP_2019_D19"
+    },
+    {
+      "OBJECTID": 65961,
+      "Name": "CA_YosemiteNP_2019_D19",
+      "ProductName": "USGS_3DEP",
+      "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+      "Source": "USGS",
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": 1571788800000,
+      "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CA_YosemiteNP_2019_D19/TIFF/USGS_1M_11_x28y419_CA_YosemiteNP_2019_D19.tif",
+      "title": "USGS 1 Meter 11 x28y419 CA_YosemiteNP_2019_D19"
+    },
+    {
+      "OBJECTID": 114307,
+      "Name": "CA_YosemiteNP_2019_D19",
+      "ProductName": "USGS_3DEP",
+      "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+      "Source": "USGS",
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": 1571788800000,
+      "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CA_YosemiteNP_2019_D19/TIFF/USGS_1M_11_x28y418_CA_YosemiteNP_2019_D19.tif",
+      "title": "USGS 1 Meter 11 x28y418 CA_YosemiteNP_2019_D19"
+    },
+    {
+      "OBJECTID": 142468,
+      "Name": "CA_YosemiteNP_2019_D19",
+      "ProductName": "USGS_3DEP",
+      "VerticalDatum": "North American Vertical Datum of 1988 (NAVD 88)",
+      "Source": "USGS",
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": 1571788800000,
+      "URL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CA_YosemiteNP_2019_D19/TIFF/USGS_1M_11_x27y418_CA_YosemiteNP_2019_D19.tif",
+      "title": "USGS 1 Meter 11 x27y418 CA_YosemiteNP_2019_D19"
+    },
+    {
+      "OBJECTID": 146095,
+      "Name": "Ov_i02_L01_R0000005A_C00000011.tif",
+      "ProductName": "",
+      "VerticalDatum": null,
+      "Source": null,
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": null,
+      "URL": null,
+      "title": null
+    },
+    {
+      "OBJECTID": 146924,
+      "Name": "Ov_i02_L02_R0000002D_C00000008.tif",
+      "ProductName": "",
+      "VerticalDatum": null,
+      "Source": null,
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": null,
+      "URL": null,
+      "title": null
+    },
+    {
+      "OBJECTID": 147170,
+      "Name": "Ov_i02_L03_R00000016_C00000004.tif",
+      "ProductName": "",
+      "VerticalDatum": null,
+      "Source": null,
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": null,
+      "URL": null,
+      "title": null
+    },
+    {
+      "OBJECTID": 147262,
+      "Name": "Ov_i02_L04_R0000000B_C00000002.tif",
+      "ProductName": "",
+      "VerticalDatum": null,
+      "Source": null,
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": null,
+      "URL": null,
+      "title": null
+    },
+    {
+      "OBJECTID": 147303,
+      "Name": "Ov_i02_L05_R00000005_C00000001.tif",
+      "ProductName": "",
+      "VerticalDatum": null,
+      "Source": null,
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": null,
+      "URL": null,
+      "title": null
+    },
+    {
+      "OBJECTID": 147329,
+      "Name": "Ov_i02_L06_R00000002_C00000000.tif",
+      "ProductName": "",
+      "VerticalDatum": null,
+      "Source": null,
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": null,
+      "URL": null,
+      "title": null
+    },
+    {
+      "OBJECTID": 147350,
+      "Name": "Ov_i02_L07_R00000001_C00000000.tif",
+      "ProductName": "",
+      "VerticalDatum": null,
+      "Source": null,
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": null,
+      "URL": null,
+      "title": null
+    },
+    {
+      "OBJECTID": 147367,
+      "Name": "Ov_i02_L08_R00000000_C00000000.tif",
+      "ProductName": "",
+      "VerticalDatum": null,
+      "Source": null,
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": null,
+      "URL": null,
+      "title": null
+    },
+    {
+      "OBJECTID": 147384,
+      "Name": "Ov_i02_L09_R00000000_C00000000.tif",
+      "ProductName": "",
+      "VerticalDatum": null,
+      "Source": null,
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": null,
+      "URL": null,
+      "title": null
+    },
+    {
+      "OBJECTID": 147401,
+      "Name": "Ov_i02_L0A_R00000000_C00000000.tif",
+      "ProductName": "",
+      "VerticalDatum": null,
+      "Source": null,
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": null,
+      "URL": null,
+      "title": null
+    },
+    {
+      "OBJECTID": 147418,
+      "Name": "Ov_i02_L0B_R00000000_C00000000.tif",
+      "ProductName": "",
+      "VerticalDatum": null,
+      "Source": null,
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": null,
+      "URL": null,
+      "title": null
+    },
+    {
+      "OBJECTID": 147435,
+      "Name": "Ov_i02_L0C_R00000000_C00000000.tif",
+      "ProductName": "",
+      "VerticalDatum": null,
+      "Source": null,
+      "Resolution_X": null,
+      "Resolution_Y": null,
+      "AcquisitionDate": null,
+      "URL": null,
+      "title": null
+    }
+  ],
+  "imagery": [
+    {
+      "OBJECTID": 14,
+      "Name": "Ov_i02_L01_R0000002C_C00000008",
+      "Year": null,
+      "acquisition_date": null,
+      "resolution_value": null,
+      "resolution_units": null,
+      "agency": null,
+      "download_url": null
+    },
+    {
+      "OBJECTID": 45,
+      "Name": "Ov_i02_L02_R00000016_C00000004",
+      "Year": null,
+      "acquisition_date": null,
+      "resolution_value": null,
+      "resolution_units": null,
+      "agency": null,
+      "download_url": null
+    },
+    {
+      "OBJECTID": 58,
+      "Name": "Ov_i02_L03_R0000000B_C00000002",
+      "Year": null,
+      "acquisition_date": null,
+      "resolution_value": null,
+      "resolution_units": null,
+      "agency": null,
+      "download_url": null
+    },
+    {
+      "OBJECTID": 62,
+      "Name": "Ov_i02_L04_R00000005_C00000001",
+      "Year": null,
+      "acquisition_date": null,
+      "resolution_value": null,
+      "resolution_units": null,
+      "agency": null,
+      "download_url": null
+    },
+    {
+      "OBJECTID": 64,
+      "Name": "Ov_i02_L05_R00000002_C00000000",
+      "Year": null,
+      "acquisition_date": null,
+      "resolution_value": null,
+      "resolution_units": null,
+      "agency": null,
+      "download_url": null
+    },
+    {
+      "OBJECTID": 66,
+      "Name": "Ov_i02_L06_R00000001_C00000000",
+      "Year": null,
+      "acquisition_date": null,
+      "resolution_value": null,
+      "resolution_units": null,
+      "agency": null,
+      "download_url": null
+    },
+    {
+      "OBJECTID": 67,
+      "Name": "Ov_i02_L07_R00000000_C00000000",
+      "Year": null,
+      "acquisition_date": null,
+      "resolution_value": null,
+      "resolution_units": null,
+      "agency": null,
+      "download_url": null
+    },
+    {
+      "OBJECTID": 68,
+      "Name": "Ov_i02_L08_R00000000_C00000000",
+      "Year": null,
+      "acquisition_date": null,
+      "resolution_value": null,
+      "resolution_units": null,
+      "agency": null,
+      "download_url": null
+    },
+    {
+      "OBJECTID": 69,
+      "Name": "Ov_i02_L09_R00000000_C00000000",
+      "Year": null,
+      "acquisition_date": null,
+      "resolution_value": null,
+      "resolution_units": null,
+      "agency": null,
+      "download_url": null
+    },
+    {
+      "OBJECTID": 20881,
+      "Name": "m_3711912_se_11_060_20220820",
+      "Year": 2022,
+      "acquisition_date": 1660953600000,
+      "resolution_value": 0.6,
+      "resolution_units": "METER",
+      "agency": "USDA",
+      "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3235259"
+    },
+    {
+      "OBJECTID": 20882,
+      "Name": "m_3711912_sw_11_060_20220812",
+      "Year": 2022,
+      "acquisition_date": 1660262400000,
+      "resolution_value": 0.6,
+      "resolution_units": "METER",
+      "agency": "USDA",
+      "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3235260"
+    },
+    {
+      "OBJECTID": 20886,
+      "Name": "m_3711913_sw_11_060_20220820",
+      "Year": 2022,
+      "acquisition_date": 1660953600000,
+      "resolution_value": 0.6,
+      "resolution_units": "METER",
+      "agency": "USDA",
+      "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3235264"
+    },
+    {
+      "OBJECTID": 20911,
+      "Name": "m_3711920_ne_11_060_20220820",
+      "Year": 2022,
+      "acquisition_date": 1660953600000,
+      "resolution_value": 0.6,
+      "resolution_units": "METER",
+      "agency": "USDA",
+      "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3235289"
+    },
+    {
+      "OBJECTID": 20912,
+      "Name": "m_3711920_nw_11_060_20220806",
+      "Year": 2022,
+      "acquisition_date": 1659744000000,
+      "resolution_value": 0.6,
+      "resolution_units": "METER",
+      "agency": "USDA",
+      "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3235290"
+    },
+    {
+      "OBJECTID": 20916,
+      "Name": "m_3711921_nw_11_060_20220820",
+      "Year": 2022,
+      "acquisition_date": 1660953600000,
+      "resolution_value": 0.6,
+      "resolution_units": "METER",
+      "agency": "USDA",
+      "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3235294"
+    },
+    {
+      "OBJECTID": 26113,
+      "Name": "Ov_i02_L01_R00000163_C00000044.tif",
+      "Year": 2022,
+      "acquisition_date": null,
+      "resolution_value": null,
+      "resolution_units": null,
+      "agency": null,
+      "download_url": null
+    },
+    {
+      "OBJECTID": 26179,
+      "Name": "Ov_i02_L02_R000000B1_C00000022.tif",
+      "Year": 2022,
+      "acquisition_date": null,
+      "resolution_value": null,
+      "resolution_units": null,
+      "agency": null,
+      "download_url": null
+    },
+    {
+      "OBJECTID": 26203,
+      "Name": "Ov_i02_L03_R00000058_C00000011.tif",
+      "Year": 2022,
+      "acquisition_date": null,
+      "resolution_value": null,
+      "resolution_units": null,
+      "agency": null,
+      "download_url": null
+    }
+  ]
+}

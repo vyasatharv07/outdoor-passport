@@ -1,0 +1,25 @@
+# Testing
+
+`npm test` checks coordinate validity, UTM round trips, spherical distances, pixel-center placement, triangle interpolation, out-of-bounds handling, missing heights and route splitting at triangle edges.
+
+`npm run data:check` checks every DEM sample, route coverage, source-way connectivity, monotonically increasing distances, absence of invented GPX timestamps/elevations, coordinate round trips and quarter/midpoint agreement between draped segments and terrain.
+
+`npm run build` checks TypeScript and the production bundle.
+
+## Browser acceptance checklist
+
+- Start `npm run dev` and open localhost:5173 in a WebGL2-capable browser.
+- Confirm imagery and the terrain mesh display without console errors.
+- Test orbit, zoom, all camera buttons, all surface modes and landmark selection.
+- Click terrain and move the elevation-profile slider.
+- Toggle route/landmarks; verify vertical scale and route lift controls.
+- Open/close all dialogs with pointer and keyboard; download sample GPX.
+- Check narrow-screen layout and reduced-motion settings.
+- Confirm the network panel shows no third-party requests during ordinary viewing.
+- Visually compare landmark and route alignment; document discrepancies (user review pending).
+
+Numerical consistency does not establish surveyed geographic accuracy. No frame-rate, GPU-memory, phone playback or video export benchmark has been performed.
+
+## Verification results
+
+Production build, 8 unit tests and full dataset validation passed. Automated Chrome checks passed for scene loading, all surface/camera modes, route visibility, exaggeration, dialogs, profile selection, narrow-screen overflow and no external requests. Desktop screenshot inspected. Direct terrain-click picking, GPX download interaction, reduced-motion mode and exhaustive keyboard behavior still need manual review. A non-blocking bundle-size warning remains; the renderer is approximately 273 KB gzipped together with the app.

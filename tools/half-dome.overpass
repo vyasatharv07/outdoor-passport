@@ -1,0 +1,8 @@
+[out:json][timeout:90];
+(
+  way[highway~"^(path|footway|steps|pedestrian|track)$"](37.711,-119.575,37.775,-119.485);
+  node[natural=peak][name="Half Dome"](37.711,-119.575,37.775,-119.485);
+);
+out body;
+>;
+out skel qt;

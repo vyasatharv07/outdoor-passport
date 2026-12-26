@@ -1,0 +1,84 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Dataset, TerrainGrid, SceneSettings, Inspection, SurfaceMode } from './domain';
+import { loadDataset } from './geography/load';
+import { TerrainViewer, type ViewCommand } from './components/TerrainViewer';
+import { ElevationProfile } from './components/ElevationProfile';
+import { Icon } from './components/Icon';
+
+const initialSettings: SceneSettings = { mode: 'imagery', exaggeration: 1, routeVisible: true, labelsVisible: true, routeOffset: 3 };
+
+export default function App() {
+  const [dataset, setDataset] = useState<{ data: Dataset; grid: TerrainGrid } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [settings, setSettings] = useState(initialSettings);
+  const [inspection, setInspection] = useState<Inspection | null>(null);
+  const [command, setCommand] = useState<ViewCommand>({ type: 'overview', sequence: 0 });
+  const [dialog, setDialog] = useState<'sources' | 'checks' | 'lesson' | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const previousFocus = useRef<HTMLElement | null>(null);
+  const onInspection = useCallback((value: Inspection) => setInspection(value), []);
+  const sendView = useCallback((type: ViewCommand['type'], value?: string | number) => setCommand(c => ({ type, value, sequence: c.sequence + 1 })), []);
+  useEffect(() => {
+    const controller = new AbortController();
+    loadDataset(controller.signal).then(setDataset).catch(e => { if (e.name !== 'AbortError') setError(e.message); });
+    return () => controller.abort();
+  }, []);
+  useEffect(() => {
+    if (dialog) {
+      previousFocus.current = document.activeElement as HTMLElement;
+      dialogRef.current?.showModal();
+    } else {
+      dialogRef.current?.close();
+      previousFocus.current?.focus();
+    }
+  }, [dialog]);
+  const data = dataset?.data;
+  const update = <K extends keyof SceneSettings>(key: K, value: SceneSettings[K]) => setSettings(s => ({ ...s, [key]: value }));
+
+  return <div className="app-shell">
+    <header className="topbar">
+      <a href="#main" className="brand"><span className="brand-mark"><Icon name="mountain" size={28}/></span><span>OUTDOOR<span className="brand-second">PASSPORT</span></span></a>
+      <div className="chapter"><span>FIELD STUDY</span><span className="chapter-line"/><strong>02</strong><span>Terrain & route accuracy</span></div>
+      <button className="quiet-button lesson-button" onClick={() => setDialog('lesson')}>The field notes <Icon name="arrow" size={16}/></button>
+    </header>
+
+    <main id="main" className="workspace">
+      <aside className="sidebar">
+        <div className="place-heading"><p className="eyebrow"><span className="tiny-square"/> YOSEMITE NATIONAL PARK</p><h1>Half<br/><em>Dome.</em></h1><p className="intro">From the valley floor<br/>to the granite skyline.</p></div>
+        <div className="sample-tag"><span className="status-dot"/> RECONSTRUCTED SAMPLE</div>
+        <div className="route-stats"><div><strong>{data ? (data.route.roundTripDistance / 1000).toFixed(1) : '—'}<small>km</small></strong><span>Mapped round trip</span></div><div><strong>{data ? Math.round(data.terrain.pixelSize) : '—'}<small>m</small></strong><span>Terrain grid spacing</span></div></div>
+        <div className="route-section"><div className="section-heading"><h2>The route</h2><span>OUT & BACK</span></div><ol className="landmark-list">{(data?.landmarks ?? []).map((landmark, i) => <li key={landmark.id}><button onClick={() => sendView('landmark', landmark.id)}><span className={`landmark-number ${i === 3 ? 'summit-number' : ''}`}>{String(i + 1).padStart(2, '0')}</span><span><strong>{landmark.name}</strong><small>{i === 0 ? 'The starting point' : i === 3 ? 'The summit plateau' : 'Along the Mist Trail'}</small></span><Icon name="arrow" size={15}/></button></li>)}</ol></div>
+        <div className="sidebar-note"><Icon name="info" size={18}/><p>A mapped path, not a recorded hike.<br/>No measured duration or GPS timestamps.</p></div>
+        <a className="download-link" href="/demo/half-dome/half-dome-reconstructed.gpx" download><Icon name="download" size={16}/> Download sample GPX <span>↗</span></a>
+        <div className="sidebar-bottom"><span className="edition">THE FIRST EXPEDITION</span><p>One place. A closer look.</p><svg viewBox="0 0 180 42" aria-hidden="true"><path d="M0 36 18 30 28 32 43 16 58 24 71 6 87 24 102 13 122 30 144 24 159 33 180 29M0 41h180M8 36l19 1 18-13 14 7 12-14 15 13 17-7 18 14" fill="none" stroke="currentColor" strokeWidth="1"/></svg></div>
+      </aside>
+
+      <div className="study-area">
+        <section className="map-section" aria-label="Terrain study">
+          {dataset ? <TerrainViewer data={dataset.data} grid={dataset.grid} settings={settings} command={command} onInspection={onInspection}/> : <div className="dataset-status" role={error ? 'alert' : 'status'}><Icon name="mountain" size={40}/><p>{error ?? 'Preparing your terrain study…'}</p>{error && <button className="primary-button" onClick={() => location.reload()}>Try again</button>}</div>}
+          <div className="view-toolbar" aria-label="Camera views"><button onClick={() => sendView('overview')} title="Fit the terrain"><Icon name="expand" size={17}/>Overview</button><button onClick={() => sendView('top')} title="Look straight down"><Icon name="layers" size={17}/>Top down</button><button onClick={() => sendView('summit')} title="Inspect Half Dome"><Icon name="mountain" size={18}/>Summit</button></div>
+          <div className="layer-panel"><div className="panel-heading"><Icon name="layers" size={16}/><h2>Field layers</h2></div><div className="surface-options" role="group" aria-label="Terrain surface">{(['imagery', 'relief', 'mesh'] as SurfaceMode[]).map(mode => <button key={mode} aria-pressed={settings.mode === mode} onClick={() => update('mode', mode)}>{mode === 'imagery' ? 'Aerial' : mode === 'relief' ? 'Relief' : 'Mesh'}</button>)}</div>
+            <label className="toggle-row"><span>Trail route</span><input type="checkbox" checked={settings.routeVisible} onChange={e => update('routeVisible', e.target.checked)}/><span className="toggle" aria-hidden="true"/></label>
+            <label className="toggle-row"><span>Landmarks</span><input type="checkbox" checked={settings.labelsVisible} onChange={e => update('labelsVisible', e.target.checked)}/><span className="toggle" aria-hidden="true"/></label>
+            <div className="slider-field"><label htmlFor="exaggeration">Vertical scale <output>{settings.exaggeration.toFixed(1)}×</output></label><input id="exaggeration" type="range" min="1" max="2" step="0.1" value={settings.exaggeration} onChange={e => update('exaggeration', Number(e.target.value))}/><small>{settings.exaggeration === 1 ? 'True scale · heights in meters' : 'Exaggerated display · measurements unchanged'}</small></div>
+            <div className="slider-field route-lift"><label htmlFor="route-offset">Route lift <output>{settings.routeOffset} m</output></label><input id="route-offset" type="range" min="0" max="12" step="1" value={settings.routeOffset} onChange={e => update('routeOffset', Number(e.target.value))}/><small>Display clearance above the surface</small></div>
+          </div>
+          <div className="inspection-panel" aria-live="polite"><Icon name="crosshair" size={20}/><div><span className="eyebrow">{inspection ? 'TERRAIN INSPECTION' : 'LOOK A LITTLE CLOSER'}</span>{inspection ? <><strong>{Math.round(inspection.elevation).toLocaleString()} <small>m · DEM elevation</small></strong><p>{inspection.coordinates[1].toFixed(5)}° N &nbsp; {Math.abs(inspection.coordinates[0]).toFixed(5)}° W</p></> : <><strong>Every point has a place.</strong><p>Click the landscape to read its coordinates and height.</p></>}</div></div>
+          <div className="map-credit">Elevation: USGS 3DEP · Imagery: USDA NAIP / USGS · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></div>
+        </section>
+
+        <div className="below-map">{data && <ElevationProfile points={data.route.points} onSelect={index => sendView('point', index)}/>}<section className="validation-summary"><span className="eyebrow">GROUND CHECK</span><h2>Aligned. Ready to inspect.</h2><p>Common coordinates. Connected trail.<br/>Real-world accuracy still needs review.</p><button onClick={() => setDialog('checks')}>View accuracy checks <Icon name="arrow" size={17}/></button></section></div>
+        <footer className="study-footer"><span><span className="status-dot"/> LOCAL ASSETS · NO LIVE MAP REQUESTS</span><button onClick={() => setDialog('sources')}>Sources & limitations <Icon name="info" size={14}/></button><span className="footer-step">STEP 02 / 12</span></footer>
+      </div>
+    </main>
+
+    <dialog ref={dialogRef} className="detail-dialog" aria-labelledby="dialog-title" onCancel={() => setDialog(null)} onClick={e => { if (e.target === e.currentTarget) setDialog(null); }}>
+      <div className="dialog-header"><span className="eyebrow">OUTDOOR PASSPORT / FIELD NOTES</span><button className="icon-button" aria-label="Close dialog" onClick={() => setDialog(null)}><Icon name="close"/></button></div>
+      <h2 id="dialog-title">{dialog === 'sources' ? 'Know your sources.' : dialog === 'checks' ? 'Accuracy is a question.' : 'Three layers. One landscape.'}</h2>
+      {dialog === 'sources' && <><p className="dialog-intro">This is a local geographic visualization sample, not a navigation tool. The trail is reconstructed; it does not establish current access, trail conditions, or a completed hike.</p>{data?.sources.map(source => <article className="source-item" key={source.name}><h3>{source.name}<span>{source.license}</span></h3><p>{source.note}</p><a href={source.url} target="_blank" rel="noreferrer">Official source ↗</a></article>)}<div className="technical-note"><strong>Coordinate references</strong><p>{data?.terrain.horizontalCrs}<br/>{data?.terrain.verticalDatum}</p><p>2022 imagery in the source catalog. A {data?.terrain.pixelSize.toFixed(2)} m terrain grid and 2.5 m image pixels are display sampling resolutions, not accuracy guarantees. Bare-earth terrain cannot resolve bridges or overhangs.</p><p>Public source downloads reveal the requested area to the provider. The prepared viewer makes no remote map requests.</p></div><a className="text-link" href="/demo/half-dome/source-catalog.json" download>Download source catalog ↗</a></>}
+      {dialog === 'checks' && <><p className="dialog-intro">Passing a geometric check establishes consistency. It does not prove the map is a surveyed representation of the trail.</p>{data?.checks.map(check => <article className="check-item" key={check.name}><span className={check.status === 'pass' ? 'check-circle' : 'review-circle'}><Icon name={check.status === 'pass' ? 'check' : 'info'} size={15}/></span><div><h3>{check.name}<small>{check.status === 'pass' ? 'CHECKED' : 'NEEDS REVIEW'}</small></h3><p>{check.detail}</p></div></article>)}<h3 className="comparison-heading">Landmark comparison</h3><p className="muted">OSM heights have an unspecified vertical reference and are not survey controls. Differences flag questions, not automatic corrections.</p><table><thead><tr><th>Landmark</th><th>DEM</th><th>OSM tag</th><th>Difference</th></tr></thead><tbody>{data?.landmarks.map(l => <tr key={l.id}><td>{l.name}</td><td>{Math.round(l.elevation)} m</td><td>{l.sourceElevation === null ? 'Unknown' : `${l.sourceElevation} m`}</td><td>{l.sourceElevation === null ? '—' : `${(l.elevation - l.sourceElevation).toFixed(1)} m`}</td></tr>)}</tbody></table></>}
+      {dialog === 'lesson' && <><p className="dialog-intro">Step 02 asks whether the landscape and route agree. Cinematic animation comes later, after you understand and approve this step.</p><ol className="lesson-list"><li><strong>Elevation gives the landscape shape.</strong><p>The DEM is a grid of heights. Neighboring samples become triangles. Try <b>Relief</b> to see the terrain without photographs.</p></li><li><strong>Imagery gives it appearance.</strong><p>Aerial pixels are placed using their geographic bounds. Switch between <b>Aerial</b> and <b>Mesh</b> to separate texture from geometry.</p></li><li><strong>Coordinates put the route in place.</strong><p>Longitude and latitude become local meters in UTM zone 11N. The route is sampled on the exact terrain triangles; no snapping is applied.</p></li></ol><div className="lesson-question"><span className="eyebrow">YOUR TURN</span><p>Raise vertical scale to 2×. Why should the reported terrain elevation stay the same?</p><p>Then set route lift to 0 m. Why can a line flicker when it occupies the same surface as the terrain?</p></div></>}
+      <button className="primary-button" onClick={() => setDialog(null)}>Back to the landscape <Icon name="arrow" size={17}/></button>
+    </dialog>
+  </div>;
+}
