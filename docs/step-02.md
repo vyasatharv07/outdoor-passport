@@ -1,6 +1,10 @@
 # Step 02 — Terrain and route accuracy
 
-Status: implemented; build, eight unit tests, full data checks and automated Chrome checks passed. Desktop render visually inspected. User understanding/acceptance and surveyed alignment remain pending.
+Status: implemented; build, eight unit tests, full data checks and automated Chrome checks passed. Desktop render visually inspected. The user confirmed that vertical exaggeration changes appearance rather than measured elevation and requested saving this checkpoint. Real-world alignment review remains outstanding; surveyed accuracy has not been established.
+
+## Pause and resume
+
+The user is taking a break and intends to return for the next step later. Save the current work; do not begin Step 03 until the user returns and authorizes it. On resuming, briefly recap this checkpoint and the remaining accuracy limitations before teaching the next step. The vertical-scale understanding check has already been answered correctly.
 
 We build a static landscape first because animation can hide alignment mistakes. Elevation supplies shape, aerial imagery supplies appearance, and route coordinates locate the path. All layers share UTM zone 11N coordinates. Terrain heights use the USGS NAVD88 source reference.
 
