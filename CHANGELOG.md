@@ -1,5 +1,15 @@
 # Changelog
 
+## Step 03 — Route timing and playback
+
+- Added deterministic time-to-distance evaluation, binary search and interpolation.
+- Added partial route drawing and a traveler marker using existing terrain-aligned samples.
+- Added play/pause, seeking, restart, replay, preview speeds and full-route inspection.
+- Cached landmark occlusion until the view changes rather than raycasting terrain every playback frame.
+- Added six timeline tests, including surface agreement at all 900 planned frame times.
+- Verified playback and existing controls in Chrome; build, 14 tests and dataset checks passed.
+- Cinematic camera motion, photos, video encoding and phone playback remain unimplemented.
+
 ## Saved learning checkpoint
 
 - Recorded the user's correct understanding of display-only vertical exaggeration.

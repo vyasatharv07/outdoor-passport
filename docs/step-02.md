@@ -4,7 +4,7 @@ Status: implemented; build, eight unit tests, full data checks and automated Chr
 
 ## Pause and resume
 
-The user is taking a break and intends to return for the next step later. Save the current work; do not begin Step 03 until the user returns and authorizes it. On resuming, briefly recap this checkpoint and the remaining accuracy limitations before teaching the next step. The vertical-scale understanding check has already been answered correctly.
+The earlier pause ended when the user explicitly requested Step 03. The vertical-scale understanding check was answered correctly. Step 02 remains a saved checkpoint with the documented real-world alignment limitations carried into Step 03.
 
 We build a static landscape first because animation can hide alignment mistakes. Elevation supplies shape, aerial imagery supplies appearance, and route coordinates locate the path. All layers share UTM zone 11N coordinates. Terrain heights use the USGS NAVD88 source reference.
 

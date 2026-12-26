@@ -6,4 +6,4 @@ OSM nodes and ways form a connected graph. Dijkstra paths through explicit via-p
 
 React owns interface state. TerrainScene owns and disposes GPU resources. Geometry calculations are independent of React and Three.js. Height exaggeration is a display transform; source elevations and distance statistics do not change. A local origin reduces floating-point magnitudes.
 
-The browser loads only bundled local assets. There is no backend or persistent personal library. Future animation and export require a separate, explicitly authorized phase.
+The browser loads only bundled local assets. There is no backend or persistent personal library. Step 03 now adds a pure timeline evaluator and a preview clock. The renderer exposes setFilmTime to draw a route prefix and interpolated marker. Existing geometry, source data and inspection mode are preserved. Camera choreography, photograph composition and export are still pending.

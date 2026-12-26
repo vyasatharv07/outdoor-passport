@@ -22,4 +22,8 @@ Numerical consistency does not establish surveyed geographic accuracy. No frame-
 
 ## Verification results
 
-Production build, 8 unit tests and full dataset validation passed. Automated Chrome checks passed for scene loading, all surface/camera modes, route visibility, exaggeration, dialogs, profile selection, narrow-screen overflow and no external requests. Desktop screenshot inspected. Direct terrain-click picking, GPX download interaction, reduced-motion mode and exhaustive keyboard behavior still need manual review. A non-blocking bundle-size warning remains; the renderer is approximately 273 KB gzipped together with the app.
+Production build, 14 unit tests and full dataset validation passed. Automated Chrome checks passed for scene loading, all surface/camera modes, route visibility, exaggeration, dialogs, profile selection, narrow-screen overflow and no external requests. Desktop screenshot inspected. Direct terrain-click picking, GPX download interaction, reduced-motion mode and exhaustive keyboard behavior still need manual review. A non-blocking bundle-size warning remains; the renderer is approximately 275 KB gzipped together with the app.
+
+## Route playback verification
+
+Timeline tests cover uneven spacing, endpoint holds, invalid data, backward seeking and terrain agreement at all 900 planned frame times. Browser checks additionally cover 0/50/100% seeks, pause, replay, 2× preview speed at the end, and restoring full-route inspection. These are preview checks, not encoded-video tests.

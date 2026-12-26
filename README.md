@@ -4,9 +4,9 @@ A local-first outdoor adventure journal and geographic storytelling project by *
 
 The long-term vision is to explore, collect, relive and share outdoor adventures through a digital passport and cinematic 3D films. Development follows the roadmap sequentially, with concept explanations and understanding checks before advancing.
 
-## Current status — Milestone 1, Step 02
+## Current status — Milestone 1, Step 03 (first increment)
 
-The first prototype is a static **Half Dome terrain and reconstructed-route study**. It combines public USGS elevation, USDA NAIP aerial imagery, and OpenStreetMap trail geometry. It is not a recorded hike or navigation tool.
+The prototype is a **Half Dome terrain and reconstructed-route study**, now with a distance-based animation preview. It combines public USGS elevation, USDA NAIP aerial imagery, and OpenStreetMap trail geometry. It is not a recorded hike or navigation tool.
 
 Implemented:
 
@@ -16,8 +16,16 @@ Implemented:
 - Landmark viewpoints, terrain coordinate/elevation inspection, and elevation profile.
 - Adjustable vertical exaggeration and route display clearance.
 - Source attribution, downloadable reconstructed GPX, and accuracy diagnostics.
+- A 30-second timeline with progressive outward-route reveal and a moving marker.
+- Play/pause, seek, restart, replay, 0.5×/1×/2× preview speed and full-route inspection.
 
-Not implemented: personal imports, photography, cinematic playback, video export, passport collections, accounts, or cloud storage. Step 03 requires the user's confirmation and authorization.
+Not implemented: personal imports, photography, cinematic camera choreography, video export, passport collections, accounts, or cloud storage. Step 03 is authorized but not complete.
+
+## Try route playback
+
+Press **Play** below the terrain. Seconds 0–5 hold at the start, 5–25 draw the outward ascent, and 25–30 hold at the summit. Seek to 15 seconds to see the marker halfway along the route's distance. The map shows the outward route only during preview; the sidebar's 23 km statistic still describes the full mapped round trip. Timing is illustrative, not recorded hiking speed.
+
+Seeking pauses playback. **Full route** returns to static inspection. Playback never starts automatically and pauses when the page is hidden or a dialog opens. Preview speed changes how quickly you watch the timeline, not its duration. See [Step 03 lesson and progress](docs/step-03.md).
 
 ## Run locally
 
@@ -75,6 +83,7 @@ Downloads are cached in `.cache/source`. Service availability and source dataset
 
 ```text
 src/geography/     Coordinate conversion and exact terrain sampling
+src/timeline/      Pure time-to-distance evaluation and preview clock
 src/rendering/     Three.js scene and inspection controls
 src/components/    Viewer, elevation profile, interface icons
 tools/            Public data acquisition, preparation and checks

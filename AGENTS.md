@@ -1,9 +1,10 @@
 # Outdoor Passport
 
 Follow the user's numbered roadmap sequentially. Current scope: Milestone 1,
-Step 02, a static Half Dome terrain and route accuracy prototype. Do not begin
-Step 03 (cinematic animation/video), or later milestones until the user confirms
-understanding and authorizes that work.
+Step 03, authorized by the user. Work in small teaching increments. The first
+increment is a distance-based route reveal and playback timeline; cinematic
+cameras, photographs and video export remain subsequent increments of Step 03.
+Do not advance to Step 04 until the user confirms understanding and authorizes it.
 
 - Teach concepts and explain meaningful changes; ask understanding questions.
 - Keep personal files local and out of Git and public assets.

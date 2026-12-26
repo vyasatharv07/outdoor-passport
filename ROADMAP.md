@@ -2,13 +2,13 @@
 
 Proceed sequentially. Implementation is not equivalent to the user's understanding or acceptance.
 
-**Paused at the user's request.** The Step 02 prototype checkpoint is saved. The user understands that vertical scale affects only the display and plans to continue later. Do not start Step 03 during the pause.
+**Resumed: Step 03.** The user explicitly requested this step and correctly explained that equal route distances take equal playback time despite uneven point spacing. Build incrementally and verify understanding. Step 02's remaining real-world alignment limitations carry forward.
 
 ## Milestone 1 — One hike in 3D
 
 - [x] **01. Choose the first adventure.** Half Dome, reconstructed demonstration via the Mist Trail. User confirmed understanding.
 - [ ] **02. Test terrain and route accuracy.** Static prototype implemented; numerical checks, browser controls and desktop rendering verified. Vertical-scale concept confirmed by the user; prototype checkpoint saved. Real-world alignment review remains outstanding.
-- [ ] **03. Create the first 30-second cinematic film.** Not started; wait for explicit approval.
+- [ ] **03. Create the first 30-second cinematic film.** In progress. Distance-based outward-route reveal, marker, play/pause, seek, replay and preview speed are implemented and tested. Cinematic cameras, three licensed sample photographs, film composition, vertical video export and phone playback remain outstanding.
 
 ## Milestone 2 — Personal outdoor passport
 

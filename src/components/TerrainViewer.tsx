@@ -5,9 +5,11 @@ import { Icon } from './Icon';
 
 export type ViewCommand = { type: 'overview' | 'top' | 'summit' | 'landmark' | 'point'; value?: string | number; sequence: number };
 
-export function TerrainViewer({ data, grid, settings, command, onInspection }: {
+export function TerrainViewer({ data, grid, settings, command, onInspection, filmTime, onReadyChange }: {
   data: Dataset; grid: TerrainGrid; settings: SceneSettings; command: ViewCommand;
   onInspection: (value: Inspection) => void;
+  filmTime: number | null;
+  onReadyChange: (ready: boolean) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const scene = useRef<TerrainScene | null>(null);
@@ -16,15 +18,18 @@ export function TerrainViewer({ data, grid, settings, command, onInspection }: {
   useEffect(() => {
     if (!host.current) return;
     try {
-      scene.current = new TerrainScene(host.current, grid, data, settings, onInspection, () => setReady(true), setError);
+      scene.current = new TerrainScene(host.current, grid, data, settings, onInspection,
+        () => { setReady(true); onReadyChange(true); },
+        message => { setError(message); onReadyChange(false); });
     } catch {
       setError('The 3D viewer could not start. Enable graphics acceleration in a WebGL2-capable browser, then reload.');
     }
     return () => { scene.current?.dispose(); scene.current = null; };
     // Dataset lifetime owns the graphics resources; settings are applied below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, grid, onInspection]);
+  }, [data, grid, onInspection, onReadyChange]);
   useEffect(() => { scene.current?.update(settings); }, [settings]);
+  useEffect(() => { scene.current?.setFilmTime(filmTime); }, [filmTime]);
   useEffect(() => {
     if (command.type === 'landmark') scene.current?.focusLandmark(String(command.value));
     else if (command.type === 'point') scene.current?.selectRoutePoint(Number(command.value));

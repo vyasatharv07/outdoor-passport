@@ -7,6 +7,7 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import type { Dataset, TerrainGrid, SceneSettings, Inspection, Landmark } from '../domain';
 import { project, unproject } from '../geography/coordinates';
 import { gridPosition, sampleTerrain } from '../geography/terrain';
+import { createRouteTimeline } from '../timeline/routeTimeline';
 
 export class TerrainScene {
   private renderer: THREE.WebGLRenderer;
@@ -17,6 +18,11 @@ export class TerrainScene {
   private mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
   private route: Line2;
   private routeMaterial: LineMaterial;
+  private routeTip: Line2;
+  private traveler: THREE.Mesh;
+  private filmTime: number | null = null;
+  private evaluateRoute: ReturnType<typeof createRouteTimeline>;
+  private labelsDirty = true;
   private markers = new THREE.Group();
   private labels: { object: CSS2DObject; landmark: Landmark }[] = [];
   private texture: THREE.Texture | null = null;
@@ -39,6 +45,7 @@ export class TerrainScene {
   constructor(host: HTMLElement, grid: TerrainGrid, data: Dataset, settings: SceneSettings,
     onInspection: (value: Inspection) => void, onReady: () => void, onError: (message: string) => void) {
     this.host = host; this.grid = grid; this.data = data; this.settings = settings;
+    this.evaluateRoute = createRouteTimeline(data.route.points);
     this.onInspection = onInspection; this.onReady = onReady; this.onError = onError;
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
@@ -64,7 +71,12 @@ export class TerrainScene {
     this.routeMaterial = new LineMaterial({ color: '#f3a356', linewidth: 3.4, depthTest: true, depthWrite: false });
     this.route = new Line2(new LineGeometry(), this.routeMaterial);
     this.route.renderOrder = 3;
-    this.scene.add(this.route, this.markers);
+    this.routeTip = new Line2(new LineGeometry().setPositions([0, 0, 0, 0, 0, 0]), this.routeMaterial);
+    this.routeTip.renderOrder = 3;
+    this.routeTip.visible = false;
+    this.traveler = new THREE.Mesh(new THREE.SphereGeometry(32, 20, 14), new THREE.MeshBasicMaterial({ color: '#fff7da' }));
+    this.traveler.visible = false;
+    this.scene.add(this.route, this.routeTip, this.traveler, this.markers);
     this.selection = new THREE.Mesh(new THREE.SphereGeometry(18, 16, 12), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
     this.selection.visible = false;
     this.scene.add(this.selection);
@@ -83,7 +95,7 @@ export class TerrainScene {
     this.controls.maxPolarAngle = Math.PI / 2 - 0.07;
     this.controls.screenSpacePanning = false;
     this.controls.zoomSpeed = 0.85;
-    this.controls.addEventListener('change', this.requestRender);
+    this.controls.addEventListener('change', this.cameraChanged);
     this.renderer.domElement.addEventListener('pointerdown', this.pointerDown);
     this.renderer.domElement.addEventListener('pointerup', this.pointerUp);
     this.renderer.domElement.addEventListener('webglcontextlost', this.contextLost);
@@ -162,6 +174,7 @@ export class TerrainScene {
   }
 
   update(settings: SceneSettings) {
+    this.labelsDirty = true;
     const changeHeight = this.settings.exaggeration !== settings.exaggeration;
     this.settings = settings;
     if (changeHeight) {
@@ -200,8 +213,33 @@ export class TerrainScene {
     }
     this.markers.visible = settings.labelsVisible;
     if (this.selected) this.selection.position.copy(this.position(...project(this.selected.coordinates), this.selected.elevation, 16));
+    this.setFilmTime(this.filmTime);
+  }
+
+  /** Reuse the full route buffer; only the final, partial segment changes each frame. */
+  setFilmTime(time: number | null) {
+    this.filmTime = time;
+    const frame = time === null ? null : this.evaluateRoute(time);
+    this.route.geometry.instanceCount = frame ? frame.lowerIndex : this.data.route.points.length - 1;
+    this.route.visible = this.settings.routeVisible && (!frame || frame.lowerIndex > 0);
+    this.routeTip.visible = this.settings.routeVisible && frame !== null && frame.fraction > 0;
+    this.traveler.visible = this.settings.routeVisible && frame !== null;
+    if (frame) {
+      const previous = this.data.route.points[frame.lowerIndex];
+      const start = this.position(...previous.projected, previous.elevation, this.settings.routeOffset);
+      const end = this.position(...frame.projected, frame.elevation, this.settings.routeOffset);
+      this.routeTip.geometry.setPositions([...start.toArray(), ...end.toArray()]);
+      this.traveler.position.copy(end).add(new THREE.Vector3(0, 32, 0));
+    }
+    const canvas = this.renderer.domElement;
+    canvas.dataset.filmTime = frame ? frame.time.toFixed(3) : 'inspection';
+    canvas.dataset.routeProgress = frame ? String(frame.progress) : '1';
+    canvas.dataset.markerDistance = frame ? String(frame.distance) : '';
+    canvas.dataset.visibleRouteSegments = String(this.route.visible ? this.route.geometry.instanceCount : 0);
     this.requestRender();
   }
+
+  private cameraChanged = () => { this.labelsDirty = true; this.requestRender(); };
 
   setView(view: 'overview' | 'top' | 'summit') {
     if (view === 'summit') { this.focusLandmark('summit'); return; }
@@ -250,6 +288,7 @@ export class TerrainScene {
     this.camera.aspect = width / height; this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height); this.labelRenderer.setSize(width, height);
     this.routeMaterial.resolution.set(width, height);
+    this.labelsDirty = true;
     this.requestRender();
   };
   private requestRender = () => {
@@ -258,7 +297,7 @@ export class TerrainScene {
       this.frame = 0;
       this.renderer.render(this.scene, this.camera);
       // Hide far-side labels behind terrain. They remain reachable in the sidebar.
-      for (const { object } of this.labels) {
+      if (this.labelsDirty) for (const { object } of this.labels) {
         if (!this.settings.labelsVisible) continue;
         const direction = object.position.clone().sub(this.camera.position);
         const distance = direction.length();
@@ -266,6 +305,7 @@ export class TerrainScene {
         const hit = this.raycaster.intersectObject(this.mesh, false)[0];
         object.visible = !hit || hit.distance > distance - 80;
       }
+      this.labelsDirty = false;
       this.labelRenderer.render(this.scene, this.camera);
       this.renderer.domElement.dataset.rendered = 'true';
       this.renderer.domElement.dataset.triangles = String(this.renderer.info.render.triangles);
