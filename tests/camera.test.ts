@@ -20,7 +20,8 @@ it('zooms toward the route and reproduces the camera after backward seeking', ()
   const middle = evaluate(15, 1);
   evaluate(30, 1); evaluate(0, 2);
   expect(evaluate(15, 1)).toEqual(middle);
-  expect(distance(30)).toBeGreaterThan(distance(25));
+  expect(distance(25)).toBeLessThan(distance(22));
+  expect(distance(30)).toBeCloseTo(distance(25), 5);
 });
 
 it('keeps the camera above terrain and the traveler in frame throughout the follow shot', () => {
@@ -60,4 +61,16 @@ it('has a clear terrain sightline to the traveler during the follow shot', () =>
       expect(rayHeight - (terrain - 1000) * exaggeration, `sightline at ${time}`).toBeGreaterThan(0);
     }
   }
+});
+
+it('uses saved viewing angles around the moving traveler, independent of seeking order', () => {
+  const angles = [{time: 10, yaw: 0.9, pitch: 1.3, distance: 2000}, {time: 20, yaw: -0.3, pitch: 1.3, distance: 2000}];
+  const pose = evaluate(15, 1, angles);
+  const offset = new Vector3(...pose.position).sub(new Vector3(...pose.target));
+  expect(Math.atan2(offset.x, offset.z)).toBeCloseTo(0.3, 6);
+  expect(offset.length()).toBeCloseTo(2000, 6);
+  evaluate(24, 1, angles); evaluate(5, 1, angles);
+  expect(evaluate(15, 1, angles)).toEqual(pose);
+  const summit = evaluate(25, 1, angles);
+  expect(new Vector3(...summit.position).distanceTo(new Vector3(...summit.target))).toBeLessThan(1100);
 });

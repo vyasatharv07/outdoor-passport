@@ -42,3 +42,12 @@
   .full-route-button { margin-left: auto; }
   .playback-caption { flex-direction: column; gap: 5px; }
 }
+.camera-editor { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.camera-editor > div:first-child { flex: 1; min-width: 180px; }
+.camera-editor strong { font-size: 12px; }
+.camera-editor p { font-size: 11px; line-height: 1.6; margin-top: 5px; color: #637456; }
+.camera-editor small { flex-basis: 100%; font-size: 10px; color: #637456; }
+.camera-angle-list { display: flex; flex-wrap: wrap; gap: 8px; flex-basis: 100%; }
+.camera-angle-list:empty { display: none; }
+.camera-angle-list span { display: flex; border: 1px solid #bac4af; border-radius: 3px; }
+.camera-angle-list button { background: transparent; padding: 9px; font-size: 11px; }

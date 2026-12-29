@@ -7,6 +7,7 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import type { Dataset, TerrainGrid, SceneSettings, Inspection, Landmark } from '../domain';
 import { project, unproject } from '../geography/coordinates';
 import { drapeSegment, gridPosition, sampleTerrain } from '../geography/terrain';
+import type { CameraAngle } from '../timeline/cameraAngles';
 import { createCameraTimeline } from '../timeline/cameraTimeline';
 import { createRouteTimeline } from '../timeline/routeTimeline';
 
@@ -22,6 +23,7 @@ export class TerrainScene {
   private routeTip: Line2;
   private traveler: THREE.Mesh;
   private filmTime: number | null = null;
+  private cameraAngles: readonly CameraAngle[] = [];
   private evaluateRoute: ReturnType<typeof createRouteTimeline>;
   private labelsDirty = true;
   private evaluateCamera: ReturnType<typeof createCameraTimeline>;
@@ -236,7 +238,7 @@ export class TerrainScene {
       this.routeTip.geometry.setPositions([...start.toArray(), ...end.toArray()]);
       this.traveler.position.copy(end).add(new THREE.Vector3(0, 32, 0));
       if (moveCamera) {
-        const pose = this.evaluateCamera(frame.time, this.settings.exaggeration);
+        const pose = this.evaluateCamera(frame.time, this.settings.exaggeration, this.cameraAngles);
         this.camera.position.fromArray(pose.position);
         this.controls.target.fromArray(pose.target);
         this.controls.update();
@@ -249,6 +251,23 @@ export class TerrainScene {
     canvas.dataset.visibleRouteSegments = String(this.route.visible ? this.route.geometry.instanceCount : 0);
     if (time === null && previousTime !== null) this.setView('overview');
     this.requestRender();
+  }
+
+  setCameraAngles(angles: readonly CameraAngle[]) {
+    this.cameraAngles = angles;
+    if (this.filmTime !== null) this.setFilmTime(this.filmTime);
+  }
+
+  captureCameraAngle(): CameraAngle | null {
+    if (this.filmTime === null) return null;
+    const offset = this.camera.position.clone().sub(this.controls.target);
+    offset.y /= this.settings.exaggeration;
+    return {
+      time: Math.round(Math.max(5, Math.min(25, this.filmTime)) * 10) / 10,
+      yaw: Math.atan2(offset.x, offset.z),
+      pitch: Math.max(0.07, Math.min(Math.PI / 2, Math.atan2(offset.y, Math.hypot(offset.x, offset.z)))),
+      distance: Math.max(450, Math.min(23000, offset.length())),
+    };
   }
 
   private cameraChanged = () => { this.labelsDirty = true; this.requestRender(); };

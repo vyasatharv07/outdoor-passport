@@ -4,7 +4,7 @@
 
 Status: implemented and tested. The user authorized Step 03 and confirmed that equally long sections should take equal time even when their point counts differ. They also correctly distinguished rendering time from the resulting video's playback duration.
 
-The first increment creates a timing study, not a finished film. It shows the outward ascent with an automatic approach, follow shot, and summit pullback. Manual camera interaction pauses playback. No personal information, recorded timestamps, photographs, audio or video export were added.
+The first increment creates a timing study, not a finished film. It shows the outward ascent with an automatic approach, follow shot, and summit close-up. Manual camera interaction pauses playback. No personal information, recorded timestamps, photographs, audio or video export were added.
 
 ## Concepts and implementation
 
@@ -18,7 +18,7 @@ The renderer keeps the full line buffer and adjusts its visible segment count. A
 
 ## Verification
 
-- 17 unit tests passed, including uneven spacing, clamping, invalid input, backward seeking, and all 900 planned frame times matching terrain.
+- 21 unit tests passed, including uneven spacing, clamping, invalid input, backward seeking, and all 900 planned frame times matching terrain.
 - Full dataset checks and production build passed.
 - Chrome verified seeking to 0%, 50% and 100%, play/pause, ending, replay, full-route restoration, controls, mobile overflow and no external requests.
 - Desktop midpoint screenshot visually inspected; no claimed frame-rate benchmark.
@@ -48,8 +48,18 @@ Technologies: existing TypeScript, React, Three.js, Vitest and Playwright. Main 
 
 ## Camera and interaction fixes
 
-`cameraTimeline.ts` evaluates the camera from the same absolute film clock. A smoothstep easing curve controls the opening approach and final pullback. A small averaging window smooths only the camera target; the traveler keeps the exact distance-based route position. The follow view uses a steeper angle to keep the traveler visible near the waterfalls. Camera height is constrained above the DEM. Dragging, zooming, or choosing a view pauses the clock; pressing Play resumes following.
+`cameraTimeline.ts` evaluates the camera from the same absolute film clock. A smoothstep easing curve controls the opening approach and summit zoom. A small averaging window smooths only the camera target; the traveler keeps the exact distance-based route position. The follow view uses a steeper angle to keep the traveler visible near the waterfalls. Camera height is constrained above the DEM. Dragging, zooming, or choosing a view pauses the clock; pressing Play resumes following.
 
 Previously, moving the camera performed four full-mesh raycasts for label visibility, each against approximately 1.18 million triangles. Label visibility now checks elevation at the triangle boundaries crossed by each sightline. This preserves the full-resolution terrain and removes the repeated full-mesh scans. A terrain inspection click still performs one mesh raycast. No device frame-rate claim is made.
 
 Camera tests cover zoom-in, backward seeking, a continuous camera path, terrain clearance, and marker framing at desktop and narrow aspect ratios for all 901 frame times at 1× and 2× vertical scale. Additional sightline checks sample the follow shot every 0.1 film seconds at both scales. Chrome checks cover camera movement, zoom distance, drag-to-pause, and existing controls. Photographs and export remain pending; learning questions are deferred while the user reviews these fixes.
+
+## Saved angles and summit detail
+
+A camera keyframe stores film time, viewing direction (yaw and pitch), and distance from the tracking target. `cameraAngles.ts` smoothly interpolates the pitch and distance, choosing the shorter rotation between yaw angles. This avoids a long spin across the ±180° boundary. Before the first custom view, the default start view supplies an anchor; after the last, its orientation holds. Re-saving a time replaces its keyframe.
+
+Use **Save angle here** after scrubbing and orbiting. Panning is not saved: the camera continues to aim at the traveler. The saved list supports visiting and deleting views. Preferences persist in local browser storage under a demo-specific versioned key, with validation on load and a session-only notice if storage fails. Nothing is uploaded.
+
+Seconds 22–25 now reduce the camera distance toward a 900 m close-up around the final route section and hold through 30 seconds. The chosen direction is preserved, subject to camera-to-ground clearance. This applies to the known terminal Half Dome summit; generalized multi-summit detection remains future work. Default sightline tests remain valid; arbitrary user-selected low angles can still have intervening terrain in view.
+
+Additional tests cover angle arrival, shortest rotation, replacement, invalid preferences, saved-view integration, and deterministic seeking. Chrome checks confirm save/replace, reload persistence, removal, and automatic summit zoom. Learning questions remain deferred during user review; Step 04 is not started.

@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Dataset, TerrainGrid, SceneSettings, Inspection } from '../domain';
 import { TerrainScene } from '../rendering/TerrainScene';
+import type { CameraAngle } from '../timeline/cameraAngles';
 import { Icon } from './Icon';
 
-export type ViewCommand = { type: 'overview' | 'top' | 'summit' | 'landmark' | 'point'; value?: string | number; sequence: number };
+export type ViewCommand = { type: 'overview' | 'top' | 'summit' | 'landmark' | 'point' | 'save-angle'; value?: string | number; sequence: number };
 
-export function TerrainViewer({ data, grid, settings, command, onInspection, filmTime, onReadyChange, onInteraction }: {
+export function TerrainViewer({ data, grid, settings, command, onInspection, filmTime, onReadyChange, onInteraction, cameraAngles, onSaveAngle }: {
   data: Dataset; grid: TerrainGrid; settings: SceneSettings; command: ViewCommand;
   onInspection: (value: Inspection) => void;
   filmTime: number | null;
+  cameraAngles: readonly CameraAngle[];
+  onSaveAngle: (angle: CameraAngle) => void;
   onInteraction: () => void;
   onReadyChange: (ready: boolean) => void;
 }) {
@@ -31,11 +34,15 @@ export function TerrainViewer({ data, grid, settings, command, onInspection, fil
   }, [data, grid, onInspection, onReadyChange, onInteraction]);
   useEffect(() => { scene.current?.update(settings); }, [settings]);
   useEffect(() => { scene.current?.setFilmTime(filmTime); }, [filmTime]);
+  useEffect(() => { scene.current?.setCameraAngles(cameraAngles); }, [cameraAngles]);
   useEffect(() => {
-    if (command.type === 'landmark') scene.current?.focusLandmark(String(command.value));
+    if (command.type === 'save-angle') {
+      const angle = scene.current?.captureCameraAngle();
+      if (angle) onSaveAngle(angle);
+    } else if (command.type === 'landmark') scene.current?.focusLandmark(String(command.value));
     else if (command.type === 'point') scene.current?.selectRoutePoint(Number(command.value));
     else scene.current?.setView(command.type);
-  }, [command]);
+  }, [command, onSaveAngle]);
 
   return <div className="terrain-viewer" ref={host} data-testid="terrain-viewer">
     <div className="scene-coordinate"><span className="status-dot"/> LOCAL TERRAIN · YOSEMITE</div>

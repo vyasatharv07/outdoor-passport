@@ -16,7 +16,7 @@ Implemented:
 - Landmark viewpoints, terrain coordinate/elevation inspection, and elevation profile.
 - Adjustable vertical exaggeration and route display clearance.
 - Source attribution, downloadable reconstructed GPX, and accuracy diagnostics.
-- Smooth camera approach, traveler follow, and summit pullback; drag or zoom to pause.
+- Smooth camera approach, traveler follow, and summit close-up; drag or zoom to pause.
 - A 30-second timeline with progressive outward-route reveal and a moving marker.
 - Play/pause, seek, restart, replay, 0.5×/1×/2× preview speed and full-route inspection.
 
@@ -24,9 +24,15 @@ Not implemented: personal imports, photography, video export, passport collectio
 
 ## Try route playback
 
-Press **Play** below the terrain. Seconds 0–5 approach the start, 5–25 follow the moving marker along the ascent, and 25–30 pull back at the summit. Seek to 15 seconds to see the marker halfway along the route's distance. The map shows the outward route only during preview; the sidebar's 23 km statistic still describes the full mapped round trip. Timing is illustrative, not recorded hiking speed.
+Press **Play** below the terrain. Seconds 0–5 approach the start, 5–25 follow the moving marker along the ascent, and 22–25 zoom toward the summit, and 25–30 hold that close-up. Seek to 15 seconds to see the marker halfway along the route's distance. The map shows the outward route only during preview; the sidebar's 23 km statistic still describes the full mapped round trip. Timing is illustrative, not recorded hiking speed.
 
 Seeking, dragging, zooming, and choosing a camera view pause playback. Press Play to resume camera following. **Full route** returns to static inspection. Playback never starts automatically and pauses when the page is hidden or a dialog opens. Preview speed changes how quickly you watch the timeline, not its duration. See [Step 03 lesson and progress](docs/step-03.md).
+
+## Choose camera angles
+
+Scrub to a point, drag to choose the viewing direction, optionally scroll to set zoom, then click **Save angle here**. Add another angle farther along the trail: playback smoothly blends between the saved views while tracking the traveler. Click a saved time to preview it; × removes it. Saving again at the same time replaces that view.
+
+Angles are stored locally in this browser for the Half Dome demo. Opening views attach to 5 seconds and ending views to 25 seconds. The final 15% of the ascent automatically zooms toward the known Half Dome summit while retaining the chosen direction. This prototype does not yet detect multiple summits on arbitrary imported routes. Terrain clearance can raise the camera above the requested position.
 
 ## Run locally
 
