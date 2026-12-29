@@ -84,6 +84,7 @@ await page.waitForTimeout(100);
 const preSummitDistance=Number(await canvas.getAttribute('data-camera-distance'));
 await slider.fill('25');
 await expect.poll(async()=>Number(await canvas.getAttribute('data-camera-distance'))).toBeLessThan(preSummitDistance*.6);
+await page.screenshot({path:'test-results/summit-closeup.png',fullPage:true});
 await page.getByRole('combobox',{name:'Preview speed'}).selectOption('2');
 await slider.fill('29.8');
 await page.getByRole('button',{name:'Play route preview'}).click();

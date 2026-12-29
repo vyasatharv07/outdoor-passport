@@ -1,5 +1,5 @@
 export interface CameraAngle { time: number; yaw: number; pitch: number; distance: number }
-export const DEFAULT_ANGLE: CameraAngle = { time: 5, yaw: Math.atan2(-400, 500), pitch: Math.atan2(1800, Math.hypot(400, 500)), distance: Math.hypot(400, 1800, 500) };
+export const DEFAULT_ANGLE: CameraAngle = { time: 5, yaw: -Math.PI / 2, pitch: 40 * Math.PI / 180, distance: 1800 };
 export const ease = (t: number) => { const x = Math.max(0, Math.min(1, t)); return x * x * (3 - 2 * x); };
 export function validAngle(value: unknown): value is CameraAngle {
   if (!value || typeof value !== 'object') return false;

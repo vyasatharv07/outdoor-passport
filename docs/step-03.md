@@ -18,7 +18,7 @@ The renderer keeps the full line buffer and adjusts its visible segment count. A
 
 ## Verification
 
-- 21 unit tests passed, including uneven spacing, clamping, invalid input, backward seeking, and all 900 planned frame times matching terrain.
+- 22 unit tests passed, including uneven spacing, clamping, invalid input, backward seeking, and all 900 planned frame times matching terrain.
 - Full dataset checks and production build passed.
 - Chrome verified seeking to 0%, 50% and 100%, play/pause, ending, replay, full-route restoration, controls, mobile overflow and no external requests.
 - Desktop midpoint screenshot visually inspected; no claimed frame-rate benchmark.
@@ -48,7 +48,7 @@ Technologies: existing TypeScript, React, Three.js, Vitest and Playwright. Main 
 
 ## Camera and interaction fixes
 
-`cameraTimeline.ts` evaluates the camera from the same absolute film clock. A smoothstep easing curve controls the opening approach and summit zoom. A small averaging window smooths only the camera target; the traveler keeps the exact distance-based route position. The follow view uses a steeper angle to keep the traveler visible near the waterfalls. Camera height is constrained above the DEM. Dragging, zooming, or choosing a view pauses the clock; pressing Play resumes following.
+`cameraTimeline.ts` evaluates the camera from the same absolute film clock. A smoothstep easing curve controls the opening approach and summit zoom. A small averaging window smooths only the camera target; the traveler keeps the exact distance-based route position. The default follow view looks from the west at 40° above the horizon to show terrain relief. Camera clearance can raise it slightly near the summit. Camera height is constrained above the DEM. Dragging, zooming, or choosing a view pauses the clock; pressing Play resumes following.
 
 Previously, moving the camera performed four full-mesh raycasts for label visibility, each against approximately 1.18 million triangles. Label visibility now checks elevation at the triangle boundaries crossed by each sightline. This preserves the full-resolution terrain and removes the repeated full-mesh scans. A terrain inspection click still performs one mesh raycast. No device frame-rate claim is made.
 
@@ -63,3 +63,5 @@ Use **Save angle here** after scrubbing and orbiting. Panning is not saved: the 
 Seconds 22–25 now reduce the camera distance toward a 900 m close-up around the final route section and hold through 30 seconds. The chosen direction is preserved, subject to camera-to-ground clearance. This applies to the known terminal Half Dome summit; generalized multi-summit detection remains future work. Default sightline tests remain valid; arbitrary user-selected low angles can still have intervening terrain in view.
 
 Additional tests cover angle arrival, shortest rotation, replacement, invalid preferences, saved-view integration, and deterministic seeking. Chrome checks confirm save/replace, reload persistence, removal, and automatic summit zoom. Learning questions remain deferred during user review; Step 04 is not started.
+
+The default side view replaces the earlier steep overhead angle. Tests bound its pitch below 50° throughout the follow and summit shots at true vertical scale, while checking terrain sightlines at both 1× and 2× exaggeration. User-saved camera angles remain honored.

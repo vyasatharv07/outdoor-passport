@@ -74,3 +74,13 @@ it('uses saved viewing angles around the moving traveler, independent of seeking
   const summit = evaluate(25, 1, angles);
   expect(new Vector3(...summit.position).distanceTo(new Vector3(...summit.target))).toBeLessThan(1100);
 });
+
+it('keeps the default follow and summit shots oblique instead of overhead', () => {
+  for (let frame = 150; frame <= 900; frame++) {
+    const pose = evaluate(frame / 30, 1);
+    const offset = new Vector3(...pose.position).sub(new Vector3(...pose.target));
+    const pitch = Math.atan2(offset.y, Math.hypot(offset.x, offset.z)) * 180 / Math.PI;
+    expect(pitch).toBeGreaterThanOrEqual(39.99);
+    expect(pitch).toBeLessThan(50);
+  }
+});

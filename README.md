@@ -16,7 +16,7 @@ Implemented:
 - Landmark viewpoints, terrain coordinate/elevation inspection, and elevation profile.
 - Adjustable vertical exaggeration and route display clearance.
 - Source attribution, downloadable reconstructed GPX, and accuracy diagnostics.
-- Smooth camera approach, traveler follow, and summit close-up; drag or zoom to pause.
+- Smooth camera approach, angled side view during traveler follow, and summit close-up; drag or zoom to pause.
 - A 30-second timeline with progressive outward-route reveal and a moving marker.
 - Play/pause, seek, restart, replay, 0.5×/1×/2× preview speed and full-route inspection.
 
