@@ -23,6 +23,8 @@ export class TerrainScene {
   private routeTip: Line2;
   private traveler: THREE.Mesh;
   private filmTime: number | null = null;
+  private manualCamera = false;
+  private followTarget = new THREE.Vector3();
   private cameraAngles: readonly CameraAngle[] = [];
   private evaluateRoute: ReturnType<typeof createRouteTimeline>;
   private labelsDirty = true;
@@ -47,7 +49,7 @@ export class TerrainScene {
   private data: Dataset;
 
   constructor(host: HTMLElement, grid: TerrainGrid, data: Dataset, settings: SceneSettings,
-    onInspection: (value: Inspection) => void, onReady: () => void, onError: (message: string) => void, private onInteraction: () => void) {
+    onInspection: (value: Inspection) => void, onReady: () => void, onError: (message: string) => void, private onInteraction: () => void, private onManualCameraChange: (manual: boolean) => void) {
     this.host = host; this.grid = grid; this.data = data; this.settings = settings;
     this.evaluateRoute = createRouteTimeline(data.route.points);
     this.evaluateCamera = createCameraTimeline(data.route.points, grid);
@@ -101,7 +103,7 @@ export class TerrainScene {
     this.controls.screenSpacePanning = false;
     this.controls.zoomSpeed = 0.85;
     this.controls.addEventListener('change', this.cameraChanged);
-    this.controls.addEventListener('start', this.onInteraction);
+    this.controls.addEventListener('start', this.beginManualCamera);
     this.renderer.domElement.addEventListener('pointerdown', this.pointerDown);
     this.renderer.domElement.addEventListener('pointerup', this.pointerUp);
     this.renderer.domElement.addEventListener('webglcontextlost', this.contextLost);
@@ -239,8 +241,18 @@ export class TerrainScene {
       this.traveler.position.copy(end).add(new THREE.Vector3(0, 32, 0));
       if (moveCamera) {
         const pose = this.evaluateCamera(frame.time, this.settings.exaggeration, this.cameraAngles);
-        this.camera.position.fromArray(pose.position);
-        this.controls.target.fromArray(pose.target);
+        const target = new THREE.Vector3(...pose.target);
+        if (this.manualCamera) {
+          // Carry the user's camera and pan offset with the moving tracking target.
+          // OrbitControls owns orientation/zoom; the film clock keeps advancing.
+          const movement = target.clone().sub(this.followTarget);
+          this.camera.position.add(movement);
+          this.controls.target.add(movement);
+        } else {
+          this.camera.position.fromArray(pose.position);
+          this.controls.target.copy(target);
+        }
+        this.followTarget.copy(target);
         this.controls.update();
       }
     }
@@ -255,6 +267,7 @@ export class TerrainScene {
 
   setCameraAngles(angles: readonly CameraAngle[]) {
     this.cameraAngles = angles;
+    this.setManualCamera(false);
     if (this.filmTime !== null) this.setFilmTime(this.filmTime);
   }
 
@@ -270,10 +283,26 @@ export class TerrainScene {
     };
   }
 
+  private setManualCamera(manual: boolean) {
+    if (manual === this.manualCamera) return;
+    this.manualCamera = manual;
+    this.onManualCameraChange(manual);
+  }
+
+  private beginManualCamera = () => {
+    if (this.filmTime !== null) this.setManualCamera(true);
+  };
+
+  resumeCameraPath() {
+    this.setManualCamera(false);
+    if (this.filmTime !== null) this.setFilmTime(this.filmTime);
+  }
+
   private cameraChanged = () => { this.labelsDirty = true; this.requestRender(); };
 
   setView(view: 'overview' | 'top' | 'summit') {
     this.onInteraction();
+    this.setManualCamera(false);
     if (view === 'summit') { this.focusLandmark('summit'); return; }
     const target = new THREE.Vector3(0, 900 * this.settings.exaggeration, 150);
     this.controls.target.copy(target);
@@ -284,6 +313,7 @@ export class TerrainScene {
 
   focusLandmark(id: string) {
     this.onInteraction();
+    this.setManualCamera(false);
     const landmark = this.data.landmarks.find(l => l.id === id);
     if (!landmark) return;
     this.inspect(landmark.coordinates, landmark.elevation);
@@ -346,6 +376,8 @@ export class TerrainScene {
       this.labelsDirty = false;
       this.labelRenderer.render(this.scene, this.camera);
       this.renderer.domElement.dataset.rendered = 'true';
+      this.renderer.domElement.dataset.cameraMode = this.manualCamera ? 'manual' : 'automatic';
+      this.renderer.domElement.dataset.cameraOffset = this.camera.position.clone().sub(this.controls.target).toArray().join(',');
       this.renderer.domElement.dataset.cameraPosition = this.camera.position.toArray().join(',');
       this.renderer.domElement.dataset.cameraDistance = String(this.camera.position.distanceTo(this.controls.target));
       this.renderer.domElement.dataset.triangles = String(this.renderer.info.render.triangles);

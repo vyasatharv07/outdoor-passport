@@ -27,3 +27,7 @@ Production build, 14 unit tests and full dataset validation passed. Automated Ch
 ## Route playback verification
 
 Timeline tests cover uneven spacing, endpoint holds, invalid data, backward seeking and terrain agreement at all 900 planned frame times. Browser checks additionally cover 0/50/100% seeks, pause, replay, 2× preview speed at the end, and restoring full-route inspection. These are preview checks, not encoded-video tests.
+
+## Manual camera during playback
+
+Browser checks exercise left-drag orbit, right-drag pan and wheel zoom while the film advances. They verify a stable camera-to-target offset after input, continued camera translation, Resume camera path without pausing, and explicit Pause still freezing time. Local animation-frame intervals are recorded in ignored `test-results/camera-interaction-timing.json`; this is a short local responsiveness check, not a claim about physical phone performance.

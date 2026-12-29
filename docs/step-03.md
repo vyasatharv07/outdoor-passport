@@ -4,7 +4,7 @@
 
 Status: implemented and tested. The user authorized Step 03 and confirmed that equally long sections should take equal time even when their point counts differ. They also correctly distinguished rendering time from the resulting video's playback duration.
 
-The first increment creates a timing study, not a finished film. It shows the outward ascent with an automatic approach, follow shot, and summit close-up. Manual camera interaction pauses playback. No personal information, recorded timestamps, photographs, audio or video export were added.
+The first increment creates a timing study, not a finished film. It shows the outward ascent with an automatic approach, follow shot, and summit close-up. Manual camera interaction keeps playback running. No personal information, recorded timestamps, photographs, audio or video export were added.
 
 ## Concepts and implementation
 
@@ -48,11 +48,11 @@ Technologies: existing TypeScript, React, Three.js, Vitest and Playwright. Main 
 
 ## Camera and interaction fixes
 
-`cameraTimeline.ts` evaluates the camera from the same absolute film clock. A smoothstep easing curve controls the opening approach and summit zoom. A small averaging window smooths only the camera target; the traveler keeps the exact distance-based route position. The default follow view looks from the west at 40° above the horizon to show terrain relief. Camera clearance can raise it slightly near the summit. Camera height is constrained above the DEM. Dragging, zooming, or choosing a view pauses the clock; pressing Play resumes following.
+`cameraTimeline.ts` evaluates the camera from the same absolute film clock. A smoothstep easing curve controls the opening approach and summit zoom. A small averaging window smooths only the camera target; the traveler keeps the exact distance-based route position. The default follow view looks from the west at 40° above the horizon to show terrain relief. Camera clearance can raise it slightly near the summit. Camera height is constrained above the DEM. Dragging, panning, and zooming preserve the running clock and switch to manual tracking. Resume camera path restores authored views. Choosing a preset view still pauses the clock.
 
 Previously, moving the camera performed four full-mesh raycasts for label visibility, each against approximately 1.18 million triangles. Label visibility now checks elevation at the triangle boundaries crossed by each sightline. This preserves the full-resolution terrain and removes the repeated full-mesh scans. A terrain inspection click still performs one mesh raycast. No device frame-rate claim is made.
 
-Camera tests cover zoom-in, backward seeking, a continuous camera path, terrain clearance, and marker framing at desktop and narrow aspect ratios for all 901 frame times at 1× and 2× vertical scale. Additional sightline checks sample the follow shot every 0.1 film seconds at both scales. Chrome checks cover camera movement, zoom distance, drag-to-pause, and existing controls. Photographs and export remain pending; learning questions are deferred while the user reviews these fixes.
+Camera tests cover zoom-in, backward seeking, a continuous camera path, terrain clearance, and marker framing at desktop and narrow aspect ratios for all 901 frame times at 1× and 2× vertical scale. Additional sightline checks sample the follow shot every 0.1 film seconds at both scales. Chrome checks cover camera movement, zoom distance, uninterrupted orbit/pan/zoom, and existing controls. Photographs and export remain pending; learning questions are deferred while the user reviews these fixes.
 
 ## Saved angles and summit detail
 
@@ -65,3 +65,9 @@ Seconds 22–25 now reduce the camera distance toward a 900 m close-up around th
 Additional tests cover angle arrival, shortest rotation, replacement, invalid preferences, saved-view integration, and deterministic seeking. Chrome checks confirm save/replace, reload persistence, removal, and automatic summit zoom. Learning questions remain deferred during user review; Step 04 is not started.
 
 The default side view replaces the earlier steep overhead angle. Tests bound its pitch below 50° throughout the follow and summit shots at true vertical scale, while checking terrain sightlines at both 1× and 2× exaggeration. User-saved camera angles remain honored.
+
+## Uninterrupted camera interaction
+
+The animation clock and camera mode are independent. OrbitControls changes the user camera offset; subsequent route frames translate both camera and look-at target by the tracking target's displacement. This preserves the angle, zoom, and pan offset without restoring an authored pose every frame. Only entering/leaving manual mode updates React state; input movement does not rebuild terrain or route geometry. Resume camera path, saving/deleting an angle, or Full route restores automatic mode. Manual exploration can pan away from the traveler or behind terrain; automatic clearance and summit choreography resume with the authored path.
+
+Chrome verifies the clock advances during orbit, right-drag pan, and wheel zoom; the manual offset stays stable afterward while the camera continues moving; restoring the path does not pause; explicit Pause still works. One local headless Chrome sample collected 60 frame intervals: median 16.7 ms, 95th percentile 16.8 ms, maximum 16.8 ms. This measures animation-frame cadence during a short local interaction, not guaranteed performance on phones or a GPU benchmark. The browser regression check rejects stalls of one second or longer.

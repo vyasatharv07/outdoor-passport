@@ -8,7 +8,7 @@ Proceed sequentially. Implementation is not equivalent to the user's understandi
 
 - [x] **01. Choose the first adventure.** Half Dome, reconstructed demonstration via the Mist Trail. User confirmed understanding.
 - [ ] **02. Test terrain and route accuracy.** Static prototype implemented; numerical checks, browser controls and desktop rendering verified. Vertical-scale concept confirmed by the user; prototype checkpoint saved. Real-world alignment review remains outstanding.
-- [ ] **03. Create the first 30-second cinematic film.** In progress. Distance-based outward-route reveal, marker, play/pause, seek, replay and preview speed are implemented and tested. Cinematic cameras, three licensed sample photographs, film composition, vertical video export and phone playback remain outstanding.
+- [ ] **03. Create the first 30-second cinematic film.** In progress. Distance-based outward-route reveal, marker, play/pause, seek, replay and preview speed are implemented and tested. Angled cinematic following, summit zoom, saved camera keyframes and uninterrupted manual camera control are also implemented and tested. Three licensed sample photographs, film composition, vertical video export and real-phone playback remain outstanding.
 
 ## Milestone 2 — Personal outdoor passport
 
@@ -27,3 +27,5 @@ Proceed sequentially. Implementation is not equivalent to the user's understandi
 - [ ] **10. Launch a small private web beta.**
 - [ ] **11. Prototype a mobile activity tracker.**
 - [ ] **12. Evaluate feedback and choose future features.**
+
+See [deployment plan](docs/deployment.md) and [current progress recap](docs/progress-and-release-plan.md). Reviewing future release steps does not start later milestones.

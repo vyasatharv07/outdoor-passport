@@ -1,5 +1,14 @@
 # Changelog
 
+## Step 03 — Camera direction and interaction
+
+- Added oblique following views, automatic summit close-ups, and locally saved camera-angle keyframes.
+- Replaced full-mesh label raycasts with crossed-triangle elevation checks.
+- Decoupled orbit/pan/zoom from the playback clock; manual views track route movement without snapping back.
+- Added Resume camera path; explicit Pause and preset view navigation retain their behavior.
+- Verified 22 unit tests, dataset validation, production build, and Chrome interaction checks.
+- Updated roadmap and deployment planning; photos and video export remain unfinished. No deployment performed.
+
 ## Step 03 — Route timing and playback
 
 - Added deterministic time-to-distance evaluation, binary search and interpolation.
@@ -8,7 +17,7 @@
 - Cached landmark occlusion until the view changes rather than raycasting terrain every playback frame.
 - Added six timeline tests, including surface agreement at all 900 planned frame times.
 - Verified playback and existing controls in Chrome; build, 14 tests and dataset checks passed.
-- Cinematic camera motion, photos, video encoding and phone playback remain unimplemented.
+- At this initial checkpoint, cinematic camera motion, photos, video encoding and phone playback were unimplemented; see the newer camera increment above.
 
 ## Saved learning checkpoint
 

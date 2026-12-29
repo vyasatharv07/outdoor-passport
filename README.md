@@ -16,7 +16,7 @@ Implemented:
 - Landmark viewpoints, terrain coordinate/elevation inspection, and elevation profile.
 - Adjustable vertical exaggeration and route display clearance.
 - Source attribution, downloadable reconstructed GPX, and accuracy diagnostics.
-- Smooth camera approach, angled side view during traveler follow, and summit close-up; drag or zoom to pause.
+- Smooth camera approach, angled side view during traveler follow, and summit close-up; orbit, pan, or zoom without stopping playback.
 - A 30-second timeline with progressive outward-route reveal and a moving marker.
 - Play/pause, seek, restart, replay, 0.5×/1×/2× preview speed and full-route inspection.
 
@@ -26,7 +26,7 @@ Not implemented: personal imports, photography, video export, passport collectio
 
 Press **Play** below the terrain. Seconds 0–5 approach the start, 5–25 follow the moving marker along the ascent, and 22–25 zoom toward the summit, and 25–30 hold that close-up. Seek to 15 seconds to see the marker halfway along the route's distance. The map shows the outward route only during preview; the sidebar's 23 km statistic still describes the full mapped round trip. Timing is illustrative, not recorded hiking speed.
 
-Seeking, dragging, zooming, and choosing a camera view pause playback. Press Play to resume camera following. **Full route** returns to static inspection. Playback never starts automatically and pauses when the page is hidden or a dialog opens. Preview speed changes how quickly you watch the timeline, not its duration. See [Step 03 lesson and progress](docs/step-03.md).
+Orbiting, panning, and zooming keep playback running and preserve your view as the route advances. **Resume camera path** restores automatic angles and summit zoom. Seeking and choosing a preset camera view still pause playback. **Full route** returns to static inspection. Playback never starts automatically and pauses when the page is hidden or a dialog opens. Preview speed changes how quickly you watch the timeline, not its duration. See [Step 03 lesson and progress](docs/step-03.md).
 
 ## Choose camera angles
 

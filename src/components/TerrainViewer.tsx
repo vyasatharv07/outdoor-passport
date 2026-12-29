@@ -4,15 +4,16 @@ import { TerrainScene } from '../rendering/TerrainScene';
 import type { CameraAngle } from '../timeline/cameraAngles';
 import { Icon } from './Icon';
 
-export type ViewCommand = { type: 'overview' | 'top' | 'summit' | 'landmark' | 'point' | 'save-angle'; value?: string | number; sequence: number };
+export type ViewCommand = { type: 'overview' | 'top' | 'summit' | 'landmark' | 'point' | 'save-angle' | 'follow'; value?: string | number; sequence: number };
 
-export function TerrainViewer({ data, grid, settings, command, onInspection, filmTime, onReadyChange, onInteraction, cameraAngles, onSaveAngle }: {
+export function TerrainViewer({ data, grid, settings, command, onInspection, filmTime, onReadyChange, onInteraction, cameraAngles, onSaveAngle, onManualCameraChange }: {
   data: Dataset; grid: TerrainGrid; settings: SceneSettings; command: ViewCommand;
   onInspection: (value: Inspection) => void;
   filmTime: number | null;
   cameraAngles: readonly CameraAngle[];
   onSaveAngle: (angle: CameraAngle) => void;
   onInteraction: () => void;
+  onManualCameraChange: (manual: boolean) => void;
   onReadyChange: (ready: boolean) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
@@ -24,19 +25,20 @@ export function TerrainViewer({ data, grid, settings, command, onInspection, fil
     try {
       scene.current = new TerrainScene(host.current, grid, data, settings, onInspection,
         () => { setReady(true); onReadyChange(true); },
-        message => { setError(message); onReadyChange(false); }, onInteraction);
+        message => { setError(message); onReadyChange(false); }, onInteraction, onManualCameraChange);
     } catch {
       setError('The 3D viewer could not start. Enable graphics acceleration in a WebGL2-capable browser, then reload.');
     }
     return () => { scene.current?.dispose(); scene.current = null; };
     // Dataset lifetime owns the graphics resources; settings are applied below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, grid, onInspection, onReadyChange, onInteraction]);
+  }, [data, grid, onInspection, onReadyChange, onInteraction, onManualCameraChange]);
   useEffect(() => { scene.current?.update(settings); }, [settings]);
   useEffect(() => { scene.current?.setFilmTime(filmTime); }, [filmTime]);
   useEffect(() => { scene.current?.setCameraAngles(cameraAngles); }, [cameraAngles]);
   useEffect(() => {
-    if (command.type === 'save-angle') {
+    if (command.type === 'follow') scene.current?.resumeCameraPath();
+    else if (command.type === 'save-angle') {
       const angle = scene.current?.captureCameraAngle();
       if (angle) onSaveAngle(angle);
     } else if (command.type === 'landmark') scene.current?.focusLandmark(String(command.value));
