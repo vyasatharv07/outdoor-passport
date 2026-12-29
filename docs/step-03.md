@@ -1,10 +1,10 @@
 # Step 03 — First 30-second cinematic film
 
-## Current increment: route reveal and playback
+## Current increment: route playback and following camera
 
 Status: implemented and tested. The user authorized Step 03 and confirmed that equally long sections should take equal time even when their point counts differ. They also correctly distinguished rendering time from the resulting video's playback duration.
 
-The first increment creates a timing study, not a finished film. It shows the outward ascent with a manually controlled camera. No personal information, recorded timestamps, photographs, audio or video export were added.
+The first increment creates a timing study, not a finished film. It shows the outward ascent with an automatic approach, follow shot, and summit pullback. Manual camera interaction pauses playback. No personal information, recorded timestamps, photographs, audio or video export were added.
 
 ## Concepts and implementation
 
@@ -18,7 +18,7 @@ The renderer keeps the full line buffer and adjusts its visible segment count. A
 
 ## Verification
 
-- 14 unit tests passed, including uneven spacing, clamping, invalid input, backward seeking, and all 900 planned frame times matching terrain.
+- 17 unit tests passed, including uneven spacing, clamping, invalid input, backward seeking, and all 900 planned frame times matching terrain.
 - Full dataset checks and production build passed.
 - Chrome verified seeking to 0%, 50% and 100%, play/pause, ending, replay, full-route restoration, controls, mobile overflow and no external requests.
 - Desktop midpoint screenshot visually inspected; no claimed frame-rate benchmark.
@@ -30,7 +30,7 @@ Seek to 15 seconds and observe 50% route progress. Why does the same time produc
 
 ## Remaining work in Step 03
 
-- Teach and implement intentional camera movement with terrain-clearance checks.
+- Review camera appearance and interaction responsiveness with the user.
 - Select and attribute three licensed demonstration photographs; do not invent precise capture locations.
 - Compose title, photo moments, source-qualified statistics and credits.
 - Validate encoding early, then export a 1080 × 1920, 30 fps, 30-second video.
@@ -44,4 +44,12 @@ Created: `src/timeline/routeTimeline.ts`, `src/timeline/usePlayback.ts`, `src/co
 
 Modified: application/scene integration in `src/App.tsx`, `src/main.tsx`, `src/components/TerrainViewer.tsx`, and `src/rendering/TerrainScene.ts`; browser checks in `tools/browser-check.mjs`; README, roadmap, changelog, agent instructions, architecture, testing and Step 02 notes.
 
-Technologies: existing TypeScript, React, Three.js, Vitest and Playwright. Main design decision: absolute-time evaluation separated from the live preview clock, preserving compatibility with later fixed-frame export. No known failing automated checks; camera clearance, encoded output and real-world alignment are not validated by this increment.
+Technologies: existing TypeScript, React, Three.js, Vitest and Playwright. Main design decision: absolute-time evaluation separated from the live preview clock, preserving compatibility with later fixed-frame export. No known failing automated checks; encoded output and real-world alignment are not validated by this increment.
+
+## Camera and interaction fixes
+
+`cameraTimeline.ts` evaluates the camera from the same absolute film clock. A smoothstep easing curve controls the opening approach and final pullback. A small averaging window smooths only the camera target; the traveler keeps the exact distance-based route position. The follow view uses a steeper angle to keep the traveler visible near the waterfalls. Camera height is constrained above the DEM. Dragging, zooming, or choosing a view pauses the clock; pressing Play resumes following.
+
+Previously, moving the camera performed four full-mesh raycasts for label visibility, each against approximately 1.18 million triangles. Label visibility now checks elevation at the triangle boundaries crossed by each sightline. This preserves the full-resolution terrain and removes the repeated full-mesh scans. A terrain inspection click still performs one mesh raycast. No device frame-rate claim is made.
+
+Camera tests cover zoom-in, backward seeking, a continuous camera path, terrain clearance, and marker framing at desktop and narrow aspect ratios for all 901 frame times at 1× and 2× vertical scale. Additional sightline checks sample the follow shot every 0.1 film seconds at both scales. Chrome checks cover camera movement, zoom distance, drag-to-pause, and existing controls. Photographs and export remain pending; learning questions are deferred while the user reviews these fixes.

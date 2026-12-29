@@ -8,9 +8,9 @@ export function PlaybackControls({ points, playback, ready }: {
 }) {
   const evaluate = useMemo(() => createRouteTimeline(points), [points]);
   const state = evaluate(playback.time ?? 0);
-  const phase = playback.time === null ? 'Full route · inspection view' : state.phase === 'start' ? 'Start hold' : state.phase === 'ascent' ? 'Drawing the ascent' : 'Summit hold';
+  const phase = playback.time === null ? 'Full route · inspection view' : state.phase === 'start' ? 'Approaching the trail' : state.phase === 'ascent' ? 'Following the ascent' : 'Summit pullback';
   return <section className="playback-panel" aria-label="Route animation controls">
-    <div className="playback-heading"><div><span className="eyebrow">STEP 03 · TIMING STUDY</span><h2>A path, unfolding.</h2></div><p>Outward route only · illustrative pace<br/>Camera, photographs & video export come next.</p></div>
+    <div className="playback-heading"><div><span className="eyebrow">STEP 03 · TIMING STUDY</span><h2>A path, unfolding.</h2></div><p>Outward route only · illustrative pace<br/>Camera follows the traveler · drag to pause.</p></div>
     <div className="playback-controls">
       <button className="play-toggle" disabled={!ready} onClick={playback.playing ? playback.pause : playback.play} aria-label={playback.playing ? 'Pause route preview' : 'Play route preview'}><span aria-hidden="true">{playback.playing ? 'Ⅱ' : '▶'}</span>{playback.playing ? 'Pause' : playback.time === FILM_DURATION ? 'Replay' : 'Play'}</button>
       <button className="restart-button" disabled={!ready} onClick={() => playback.seek(0)} aria-label="Restart route preview">↶</button>
