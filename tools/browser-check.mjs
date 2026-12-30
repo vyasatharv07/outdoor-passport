@@ -57,6 +57,7 @@ await page.getByRole('button',{name:'Play route preview'}).click();
 await expect.poll(async()=>Number(await canvas.getAttribute('data-film-time'))).toBeGreaterThan(15.2);
 await page.getByRole('button',{name:'Pause route preview'}).click();
 await page.getByRole('button',{name:'Play route preview'}).click();
+await canvas.scrollIntoViewIfNeeded();
 const box=await canvas.boundingBox();
 const beforeDrag=Number(await canvas.getAttribute('data-film-time'));
 await page.evaluate(()=>{

@@ -1,5 +1,13 @@
 # Changelog
 
+## Step 03 — User-placed photo moments
+
+- Added local JPEG/PNG/WebP previews, capped at eight images, with originals unchanged and no uploads.
+- Added pointer/keyboard placement on a dedicated map, nearest-segment snapping, original-drop retention, distant-drop warnings, alternate sections, distance adjustment, confirmation, cancel and undo.
+- Added deterministic two-second photo moments inside the 3D preview with fade edges.
+- Added four geography/timing tests and a Chrome photo workflow check using existing demo imagery strictly as test fixtures.
+- Photos and placements are session-only. No GPS metadata, capture times, sample-photo authorship or exact capture locations are invented.
+
 ## Step 03 — Camera direction and interaction
 
 - Added oblique following views, automatic summit close-ups, and locally saved camera-angle keyframes.

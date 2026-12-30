@@ -1,0 +1,30 @@
+.photo-studio { margin-top:20px; padding:20px; background:#efefe4; border:1px solid var(--line); border-radius:3px; }
+.photo-heading { display:flex; justify-content:space-between; gap:16px; align-items:center; }
+.photo-heading h2 { font:24px Georgia,serif; margin:6px 0; }
+.photo-studio p { font-size:12px; line-height:1.6; margin:10px 0; }
+.photo-studio .photo-privacy,.photo-map-wrap small { font-size:10px; color:#637456; }
+.photo-import { display:flex; flex-direction:column; gap:6px; font-size:12px; max-width:220px; }
+.photo-import input { max-width:100%; font-size:11px; }
+.photo-thumbnails { display:flex; gap:12px; overflow-x:auto; margin:16px 0; }
+.photo-thumbnails > div { flex:0 0 145px; }
+.photo-thumbnails button { width:100%; background:transparent; padding:6px; border:1px solid #bac4af; }
+.photo-thumbnails button[aria-pressed=true] { background:#dce3cf; border-color:#294e3c; }
+.photo-thumbnails img { width:100%; height:80px; object-fit:cover; }
+.photo-thumbnails span,.photo-thumbnails small { display:block; font-size:10px; overflow-wrap:anywhere; }
+.photo-placement-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr); gap:20px; margin-top:20px; }
+.photo-placement-map { display:block; width:100%; aspect-ratio:1; background:#d6d9cc; }
+.photo-map-label { font:22px sans-serif; fill:white; stroke:#18382d; stroke-width:5px; paint-order:stroke; pointer-events:none; }
+.photo-pin { fill:#fff8e8; stroke:#18382d; stroke-width:5; cursor:grab; touch-action:none; }
+.photo-pin:focus { outline:none; stroke:#d27831; stroke-width:8; }
+.photo-pin-number { font:bold 24px sans-serif; text-anchor:middle; fill:#18382d; pointer-events:none; }
+.photo-proposal { min-width:0; }
+.photo-proposal h3 { overflow-wrap:anywhere; font-size:15px; margin-bottom:14px; }
+.photo-proposal label { font-size:12px; }
+.photo-proposal input { display:block; width:100%; margin:14px 0; }
+.photo-proposal button { padding:10px; margin:5px 5px 5px 0; border:1px solid #bac4af; border-radius:3px; font-size:11px; }
+.photo-proposal button[aria-pressed=true] { background:#dce3cf; }
+.photo-warning { color:#81451e; }
+.photo-moment { position:absolute; z-index:5; right:24px; bottom:24px; width:min(260px,35%); padding:8px; background:#fff8e8; box-shadow:0 8px 30px #19362640; border-radius:4px; pointer-events:none; }
+.photo-moment img { width:100%; max-height:230px; object-fit:contain; }
+.photo-moment figcaption { font-size:10px; overflow-wrap:anywhere; padding:6px; }
+@media(max-width:650px) { .photo-heading { align-items:flex-start; flex-direction:column; } .photo-placement-grid { grid-template-columns:1fr; } .photo-studio { padding:14px; } .photo-moment { right:12px; bottom:12px; width:145px; } }

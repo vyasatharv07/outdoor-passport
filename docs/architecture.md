@@ -7,3 +7,7 @@ OSM nodes and ways form a connected graph. Dijkstra paths through explicit via-p
 React owns interface state. TerrainScene owns and disposes GPU resources. Geometry calculations are independent of React and Three.js. Height exaggeration is a display transform; source elevations and distance statistics do not change. A local origin reduces floating-point magnitudes.
 
 The browser loads only bundled local assets. There is no backend or persistent personal library. Step 03 now adds a pure timeline evaluator and a preview clock. The renderer exposes setFilmTime to draw a route prefix and interpolated marker. Existing geometry, source data and inspection mode are preserved. Camera choreography, photograph composition and export are still pending.
+
+## Photo placement increment
+
+`PhotoStudio` owns session-only preview URLs and placement state. `localPhoto.ts` validates/decode-resizes local files without uploads or changing originals. `snapPhoto.ts` is independent of React/Three.js: segment projection yields original drop, snapped coordinate, terrain-interpolated height, along-route distance and snap offset. Draft placements remain separate from confirmed ones; only confirmed state participates in `activePhotoIndex`. The photo moment is portaled into the terrain section as a DOM overlay. Video compositing/encoding is still future work.

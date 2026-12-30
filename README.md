@@ -19,8 +19,9 @@ Implemented:
 - Smooth camera approach, angled side view during traveler follow, and summit close-up; orbit, pan, or zoom without stopping playback.
 - A 30-second timeline with progressive outward-route reveal and a moving marker.
 - Play/pause, seek, restart, replay, 0.5×/1×/2× preview speed and full-route inspection.
+- Local photo import, draggable trail-snapped pins, placement confirmation/undo, and timed photo previews.
 
-Not implemented: personal imports, photography, video export, passport collections, accounts, or cloud storage. Step 03 is authorized but not complete.
+Not implemented: GPX import, persistent photo/adventure storage, video export, passport collections, accounts, or cloud storage. Step 03 is authorized but not complete.
 
 ## Try route playback
 
@@ -33,6 +34,12 @@ Orbiting, panning, and zooming keep playback running and preserve your view as t
 Scrub to a point, drag to choose the viewing direction, optionally scroll to set zoom, then click **Save angle here**. Add another angle farther along the trail: playback smoothly blends between the saved views while tracking the traveler. Click a saved time to preview it; × removes it. Saving again at the same time replaces that view.
 
 Angles are stored locally in this browser for the Half Dome demo. Opening views attach to 5 seconds and ending views to 25 seconds. The final 15% of the ascent automatically zooms toward the known Half Dome summit while retaining the chosen direction. This prototype does not yet detect multiple summits on arbitrary imported routes. Terrain clearance can raise the camera above the requested position.
+
+## Place photographs
+
+Use **Add photos** below the playback controls (JPEG, PNG or WebP, up to eight files). Select a photo and drag its numbered pin on the dedicated placement map. The proposed pin snaps to the closest trail segment; **Confirm placement** accepts it. Nearby alternate sections and the **Adjust along trail** slider help resolve switchbacks. Snaps over 100 ft show a warning. Keyboard arrows also move the pin.
+
+**Preview photo moment** jumps the 3D preview to its assigned time. Confirmed photos fade in and out around that route position; overlapping moments show the closest photo, with import order breaking ties. Cancel leaves a previous placement intact; Undo restores the preceding placement. Photos and drop coordinates stay local in this session, and refreshing clears them. Originals are unchanged, no GPS metadata is inferred, and there are no uploads. The browser keeps only bounded local previews; persistent libraries belong to later steps.
 
 ## Run locally
 

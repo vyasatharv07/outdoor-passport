@@ -31,3 +31,7 @@ Timeline tests cover uneven spacing, endpoint holds, invalid data, backward seek
 ## Manual camera during playback
 
 Browser checks exercise left-drag orbit, right-drag pan and wheel zoom while the film advances. They verify a stable camera-to-target offset after input, continued camera translation, Resume camera path without pausing, and explicit Pause still freezing time. Local animation-frame intervals are recorded in ignored `test-results/camera-interaction-timing.json`; this is a short local responsiveness check, not a claim about physical phone performance.
+
+## Photo placement checks
+
+Run `node tools/photo-check.mjs` with the local dev server running. It uses the existing licensed aerial image as a named test fixture, not as an alleged personal photograph. The check imports three previews and exercises real pointer drop/snapping, confirmation/cancel, a distant-drop warning, keyboard adjustments, the route-distance slider, photo timing inside the 3D view, playback with photos loaded, undo/removal, refresh clearing and narrow layout. It rejects external requests. Screenshots remain under ignored `test-results/`; no user media is added to Git.

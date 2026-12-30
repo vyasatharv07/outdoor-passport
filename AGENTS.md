@@ -2,7 +2,8 @@
 
 Follow the user's numbered roadmap sequentially. Current scope: Milestone 1,
 Step 03, authorized by the user. Work in small teaching increments. Implemented increments include distance-based playback and a following camera.
-Photographs and video export remain subsequent increments of Step 03.
+Local photo import, manual pin snapping and timed photo previews are implemented.
+Representative photo selection, final film composition and video export remain within Step 03.
 Do not advance to Step 04 until the user confirms understanding and authorizes it.
 
 - Teach concepts and explain meaningful changes; ask understanding questions.
