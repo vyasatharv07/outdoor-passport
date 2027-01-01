@@ -8,11 +8,11 @@ Proceed sequentially. Implementation is not equivalent to the user's understandi
 
 - [x] **01. Choose the first adventure.** Half Dome, reconstructed demonstration via the Mist Trail. User confirmed understanding.
 - [ ] **02. Test terrain and route accuracy.** Static prototype implemented; numerical checks, browser controls and desktop rendering verified. Vertical-scale concept confirmed by the user; prototype checkpoint saved. Real-world alignment review remains outstanding.
-- [ ] **03. Create the first 30-second cinematic film.** In progress. Distance-based outward-route reveal, marker, play/pause, seek, replay and preview speed are implemented and tested. Angled cinematic following, summit zoom, saved camera keyframes and uninterrupted manual camera control are also implemented and tested. Local photo import, draggable snapped pins, placement review/undo and timed photo previews are implemented. Selecting three representative photos, final film composition, vertical video export and real-phone playback remain outstanding.
+- [ ] **03. Create the first 30-second cinematic film.** Implementation complete; acceptance pending. A 1080 × 1920, 30 fps, 900-frame H.264 MP4 has been generated and validated with three credited CC0 photographs, angled camera tracking, summit detail, mapped statistics, titles and credits. Cancel/retry, playback, seeking, download, local photo placement and camera regressions pass. The remaining acceptance check is viewing the actual MP4 on the user's phone and confirming the example. Step 02 geographic accuracy limitations still apply.
 
 ## Milestone 2 — Personal outdoor passport
 
-- [ ] **04. Design the passport and interface.**
+- [ ] **04. Design the passport and interface.** Next requested phase: the dashboard. Not yet implemented or deployed.
 - [ ] **05. Build the personal adventure library.**
 - [ ] **06. Implement the collection experience.**
 

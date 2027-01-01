@@ -11,3 +11,7 @@ The browser loads only bundled local assets. There is no backend or persistent p
 ## Photo placement increment
 
 `PhotoStudio` owns session-only preview URLs and placement state. `localPhoto.ts` validates/decode-resizes local files without uploads or changing originals. `snapPhoto.ts` is independent of React/Three.js: segment projection yields original drop, snapped coordinate, terrain-interpolated height, along-route distance and snap offset. Draft placements remain separate from confirmed ones; only confirmed state participates in `activePhotoIndex`. The photo moment is portaled into the terrain section as a DOM overlay. Video compositing/encoding is still future work.
+
+## Curated example export
+
+`ExampleFilm` owns progress, cancellation and result URL lifetime. `exportFilm` is dynamically imported; it creates an isolated TerrainScene and sends exactly 900 synchronously composed frames to Mediabunny/WebCodecs. `composeFilm` draws the full film layout, including source-qualified statistics and credits, into one canvas. `demoPhotos` derives illustrative landmark timing from the same route distance model and uses bundled source records. This is a curated example exporter, not yet an arbitrary timeline/project exporter.

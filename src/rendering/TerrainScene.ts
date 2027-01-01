@@ -37,6 +37,7 @@ export class TerrainScene {
   private observer: ResizeObserver;
   private settings: SceneSettings;
   private alive = true;
+  private exportMode = false;
   private frame = 0;
   private raycaster = new THREE.Raycaster();
   private pointerStart = { x: 0, y: 0 };
@@ -355,7 +356,7 @@ export class TerrainScene {
     this.requestRender();
   };
   private requestRender = () => {
-    if (!this.alive || this.frame) return;
+    if (!this.alive || this.frame || this.exportMode) return;
     this.frame = requestAnimationFrame(() => {
       this.frame = 0;
       this.renderer.render(this.scene, this.camera);
@@ -384,6 +385,27 @@ export class TerrainScene {
       this.host.style.setProperty('--compass-angle', `${Math.atan2(this.camera.position.x - this.controls.target.x, this.camera.position.z - this.controls.target.z)}rad`);
     });
   };
+
+  /** Render synchronously into an isolated export scene; no preview clock or DOM labels. */
+  renderFilmFrame(time: number, width: number, height: number): HTMLCanvasElement {
+    if (!this.alive || this.renderer.getContext().isContextLost()) throw new Error('The graphics context was interrupted. Reload and retry the export.');
+    if (!this.exportMode) {
+      this.exportMode = true;
+      this.observer.disconnect();
+      cancelAnimationFrame(this.frame); this.frame = 0;
+      this.renderer.setPixelRatio(1);
+      this.renderer.setSize(width, height);
+      this.camera.aspect = width / height;
+      this.camera.updateProjectionMatrix();
+      this.routeMaterial.resolution.set(width, height);
+      this.routeMaterial.linewidth = 5;
+      this.traveler.scale.setScalar(.65);
+    }
+    this.manualCamera = false;
+    this.setFilmTime(time);
+    this.renderer.render(this.scene, this.camera);
+    return this.renderer.domElement;
+  }
 
   dispose() {
     this.alive = false; cancelAnimationFrame(this.frame);

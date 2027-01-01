@@ -9,9 +9,12 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "data:prepare": "node tools/prepare-data.mjs",
-    "data:check": "node tools/check-data.mjs"
+    "data:check": "node tools/check-data.mjs",
+    "photos:prepare": "node tools/prepare-photos.mjs",
+    "film:check": "node tools/film-check.mjs"
   },
   "dependencies": {
+    "mediabunny": "1.66.8",
     "proj4": "2.23.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",

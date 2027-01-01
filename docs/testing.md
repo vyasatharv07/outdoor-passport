@@ -35,3 +35,7 @@ Browser checks exercise left-drag orbit, right-drag pan and wheel zoom while the
 ## Photo placement checks
 
 Run `node tools/photo-check.mjs` with the local dev server running. It uses the existing licensed aerial image as a named test fixture, not as an alleged personal photograph. The check imports three previews and exercises real pointer drop/snapping, confirmation/cancel, a distant-drop warning, keyboard adjustments, the route-distance slider, photo timing inside the 3D view, playback with photos loaded, undo/removal, refresh clearing and narrow layout. It rejects external requests. Screenshots remain under ignored `test-results/`; no user media is added to Git.
+
+## Encoded example film
+
+`npm run film:check` requires local Chrome and the dev server. It cancels an active render, retries, saves the MP4, parses its track/packet metadata, verifies 30 s / 1080 × 1920 / 900 frames / 30 fps / AVC / no audio, decodes six selected positions and checks actual playback. It also verifies bundled illustrative photo loading and narrow layout. The artifact and decoded screenshots are ignored by Git. Physical-phone acceptance is a separate manual check.

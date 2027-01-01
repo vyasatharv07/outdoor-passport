@@ -1,0 +1,41 @@
+[
+  {
+    "id": "vernal",
+    "title": "Vernal Fall",
+    "author": "Tommy Lisbin",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Vernal_falls_(Unsplash).jpg",
+    "url": "/demo/half-dome/photos/vernal.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Vernal_falls_%28Unsplash%29.jpg/1280px-Vernal_falls_%28Unsplash%29.jpg",
+    "retrievedAt": "2027-01-01T04:49:39.168Z",
+    "placement": "Illustrative landmark association; not verified camera GPS",
+    "changes": "Wikimedia 1280px thumbnail; scaled to fit in film"
+  },
+  {
+    "id": "nevada",
+    "title": "Nevada Fall",
+    "author": "Matt Thornhill",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Nevada_Fall,_United_States_(Unsplash).jpg",
+    "url": "/demo/half-dome/photos/nevada.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Nevada_Fall%2C_United_States_%28Unsplash%29.jpg/1280px-Nevada_Fall%2C_United_States_%28Unsplash%29.jpg",
+    "retrievedAt": "2027-01-01T04:49:39.569Z",
+    "placement": "Illustrative landmark association; not verified camera GPS",
+    "changes": "Wikimedia 1280px thumbnail; scaled to fit in film"
+  },
+  {
+    "id": "summit",
+    "title": "Half Dome",
+    "author": "Christoffer G. Thomsen",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Half-dome.jpg",
+    "url": "/demo/half-dome/photos/summit.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Half-dome.jpg/1280px-Half-dome.jpg",
+    "retrievedAt": "2027-01-01T04:49:39.884Z",
+    "placement": "Illustrative landmark association; not verified camera GPS",
+    "changes": "Wikimedia 1280px thumbnail; scaled to fit in film"
+  }
+]

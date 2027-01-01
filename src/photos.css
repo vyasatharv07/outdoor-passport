@@ -28,3 +28,16 @@
 .photo-moment img { width:100%; max-height:230px; object-fit:contain; }
 .photo-moment figcaption { font-size:10px; overflow-wrap:anywhere; padding:6px; }
 @media(max-width:650px) { .photo-heading { align-items:flex-start; flex-direction:column; } .photo-placement-grid { grid-template-columns:1fr; } .photo-studio { padding:14px; } .photo-moment { right:12px; bottom:12px; width:145px; } }
+.example-film { margin-top:20px; padding:24px; background:#e7ebdf; border:1px solid var(--line); }
+.example-film h2 { font:28px Georgia,serif; margin:8px 0 12px; }
+.example-film p { font-size:12px; line-height:1.7; margin:12px 0; }
+.example-photos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.example-photos figure { margin:0; }
+.example-photos img { width:100%; aspect-ratio:1.5; object-fit:cover; }
+.example-photos figcaption { font-size:11px; line-height:1.6; margin:6px 0; }
+.example-film a { text-decoration:underline; font-size:12px; }
+.example-film [role=status] { margin:14px 0; font-size:12px; }
+.example-film [role=status] button { padding:10px; margin:10px; }
+.example-result { display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-top:20px; }
+.example-result video { width:240px; max-width:100%; background:#173a2c; }
+@media(max-width:560px) { .example-photos { grid-template-columns:1fr; } .example-film { padding:16px; } }

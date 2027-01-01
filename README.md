@@ -4,7 +4,7 @@ A local-first outdoor adventure journal and geographic storytelling project by *
 
 The long-term vision is to explore, collect, relive and share outdoor adventures through a digital passport and cinematic 3D films. Development follows the roadmap sequentially, with concept explanations and understanding checks before advancing.
 
-## Current status — Milestone 1, Step 03 (playback and camera)
+## Current status — Step 03 example film implemented
 
 The prototype is a **Half Dome terrain and reconstructed-route study**, now with a distance-based animation preview. It combines public USGS elevation, USDA NAIP aerial imagery, and OpenStreetMap trail geometry. It is not a recorded hike or navigation tool.
 
@@ -20,8 +20,10 @@ Implemented:
 - A 30-second timeline with progressive outward-route reveal and a moving marker.
 - Play/pause, seek, restart, replay, 0.5×/1×/2× preview speed and full-route inspection.
 - Local photo import, draggable trail-snapped pins, placement confirmation/undo, and timed photo previews.
+- Three bundled CC0 example photographs with source records and illustrative landmark associations.
+- A complete 30-second, 1080 × 1920, 30 fps H.264 MP4 example with titles, route statistics, photo moments and credits.
 
-Not implemented: GPX import, persistent photo/adventure storage, video export, passport collections, accounts, or cloud storage. Step 03 is authorized but not complete.
+Not implemented: GPX import, persistent photo/adventure storage, custom-project video export, passport collections, accounts, or cloud storage. The Step 03 example has been rendered and verified; physical-phone playback and user acceptance remain open.
 
 ## Try route playback
 
@@ -40,6 +42,14 @@ Angles are stored locally in this browser for the Half Dome demo. Opening views 
 Use **Add photos** below the playback controls (JPEG, PNG or WebP, up to eight files). Select a photo and drag its numbered pin on the dedicated placement map. The proposed pin snaps to the closest trail segment; **Confirm placement** accepts it. Nearby alternate sections and the **Adjust along trail** slider help resolve switchbacks. Snaps over 100 ft show a warning. Keyboard arrows also move the pin.
 
 **Preview photo moment** jumps the 3D preview to its assigned time. Confirmed photos fade in and out around that route position; overlapping moments show the closest photo, with import order breaking ties. Cancel leaves a previous placement intact; Undo restores the preceding placement. Photos and drop coordinates stay local in this session, and refreshing clears them. Originals are unchanged, no GPS metadata is inferred, and there are no uploads. The browser keeps only bounded local previews; persistent libraries belong to later steps.
+
+## Render the finished example
+
+In **Half Dome, in thirty seconds**, click **Render example MP4**. Encoding stays on this computer. When it finishes, play the video and use **Download 30-second MP4**. This uses the bundled photos and default camera path; it deliberately does not claim to export session edits. A browser with 1080p H.264 encoding is required (verified in desktop Chrome); unsupported browsers receive an error, and exports can be cancelled and retried.
+
+To reproduce the validated local artifact with the dev server running, use `npm run film:check`. It saves `exports/half-dome-outdoor-passport.mp4` and validation metadata, both ignored by Git. The app can regenerate the example after a fresh checkout; no personal data or rendered videos are committed. Photo credits are in [asset licensing](docs/asset-licensing.md) and `public/demo/half-dome/photos/sources.json`.
+
+**Film timeline:** 0–5s opening approach, 5–25s distance-based ascent with three photo moments, 25–27s summit detail, 27–30s credits. The 30 seconds are film time, not a measured hike duration. No audio track is included.
 
 ## Run locally
 

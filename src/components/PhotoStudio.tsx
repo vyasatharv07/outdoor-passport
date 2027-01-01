@@ -4,10 +4,11 @@ import type { Dataset, XY } from '../domain';
 import { activePhotoIndex, photoFilmTime, photoSnapOptions, type PhotoPlacement } from '../geography/snapPhoto';
 import { unproject } from '../geography/coordinates';
 import { createRouteTimeline } from '../timeline/routeTimeline';
+import { demoPhotos } from '../photos/demoPhotos';
 import { createLocalPreview } from '../photos/localPhoto';
 import '../photos.css';
 
-type Photo = { id: string; name: string; url: string; placement?: PhotoPlacement; previous?: PhotoPlacement };
+type Photo = { illustrative?: boolean; author?: string; id: string; name: string; url: string; placement?: PhotoPlacement; previous?: PhotoPlacement };
 type Draft = { photoId: string; choices: PhotoPlacement[]; chosen: number };
 
 export function PhotoStudio({ data, time, pause, seek, previewHost }: {
@@ -89,11 +90,12 @@ export function PhotoStudio({ data, time, pause, seek, previewHost }: {
   };
   return <section className="photo-studio" aria-label="Photo placement">
     <div className="photo-heading"><div><span className="eyebrow">STEP 03 · PHOTO MOMENTS</span><h2>Place a memory on the trail.</h2></div><label className="photo-import">Add photos<input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={loading || photos.length >= 8} aria-label="Add photos" onChange={e => { const files = Array.from(e.target.files ?? []); e.target.value = ''; void importFiles(files); }}/></label></div>
+    <button className="full-route-button" disabled={loading || photos.length > 5} onClick={() => { pause(); const examples=demoPhotos(data).map(p=>({...p,id:crypto.randomUUID()})); setPhotos(all=>[...all,...examples]); setSelectedId(examples[0].id);setDraft(null); }}>Load example photos</button>
     <p>Choose a photo, then drag its numbered pin on the placement map. It snaps to the trail when you release it. Confirm the proposed location before it appears in playback.</p>
     <p className="photo-privacy">Local session only · no uploads · originals unchanged. Refreshing clears these photos and placements. Up to eight JPEG, PNG, or WebP images.</p>
     {loading && <p role="status">Preparing local previews…</p>}
     {error && <p role="alert">{error}</p>}
-    {!!photos.length && <div className="photo-thumbnails" aria-label="Imported photos">{photos.map((p, i) => <div key={p.id}><button aria-pressed={p.id === selectedId} onClick={() => { pause(); setSelectedId(p.id); setDraft(null); setError(''); }}><img src={p.url} alt=""/><span>{i + 1}. {p.name}</span><small>{p.placement ? 'User placed · snapped to trail' : 'Not placed yet'}</small></button><button aria-label={`Remove ${p.name}`} onClick={() => { setPhotos(all => all.filter(other => other.id !== p.id)); if (p.id === selectedId) { setSelectedId(null); setDraft(null); } URL.revokeObjectURL(p.url); urls.current.delete(p.url); }}>Remove</button></div>)}</div>}
+    {!!photos.length && <div className="photo-thumbnails" aria-label="Imported photos">{photos.map((p, i) => <div key={p.id}><button aria-pressed={p.id === selectedId} onClick={() => { pause(); setSelectedId(p.id); setDraft(null); setError(''); }}><img src={p.url} alt=""/><span>{i + 1}. {p.name}</span><small>{p.placement ? (p.illustrative ? 'Illustrative landmark photo · CC0' : 'User placed · snapped to trail') : 'Not placed yet'}</small></button><button aria-label={`Remove ${p.name}`} onClick={() => { setPhotos(all => all.filter(other => other.id !== p.id)); if (p.id === selectedId) { setSelectedId(null); setDraft(null); } URL.revokeObjectURL(p.url); urls.current.delete(p.url); }}>Remove</button></div>)}</div>}
     {selected && <div className="photo-placement-grid">
       <div className="photo-map-wrap"><svg ref={svg} viewBox="0 0 1000 1000" className="photo-placement-map" aria-label="Photo placement map" data-testid="photo-map">
         <image href={'/demo/half-dome/' + data.terrain.imageryFile} width="1000" height="1000"/>
@@ -108,10 +110,10 @@ export function PhotoStudio({ data, time, pause, seek, previewHost }: {
         {!proposal && !selected.placement && <p>The starting pin is only a handle. This photo has no assigned location yet.</p>}
         <label>Adjust along trail<input type="range" aria-label="Photo position along trail" min="0" max={length} step="1" value={proposal?.distance ?? selected.placement?.distance ?? 0} onChange={e => { pause(); const frame = evaluate(photoFilmTime(Number(e.target.value), length)); const dropped = proposal?.dropped ?? selected.placement?.dropped ?? frame.projected; setDraft({photoId:selected.id, chosen:0, choices:[{dropped, projected:frame.projected, elevation:frame.elevation, distance:frame.distance, offset:Math.hypot(frame.projected[0]-dropped[0],frame.projected[1]-dropped[1])}]}); }}/></label>
         {proposal && <div role="status"><strong>Proposed trail position</strong><p>{(proposal.distance / 1000).toFixed(2)} km along the hike · {Math.round(proposal.offset)} m from your drop.</p>{proposal.offset > 30.48 && <p className="photo-warning">More than 100 ft from your drop. Check the trail section before confirming.</p>}{draft!.choices.length > 1 && <><p>Nearby trail sections were found. Choose the correct one:</p>{draft!.choices.map((choice, index) => <button key={index} aria-pressed={draft!.chosen === index} onClick={() => setDraft({ ...draft!, chosen: index })}>Option {index + 1}: {(choice.distance / 1000).toFixed(2)} km</button>)}</>}<button className="primary-button" onClick={confirm}>Confirm placement</button><button onClick={() => setDraft(null)}>Cancel placement</button></div>}
-        {selected.placement && <><p data-testid="confirmed-photo-location">User placed · snapped to trail<br/>{unproject(selected.placement.projected).map(n => n.toFixed(5)).join(', ')} · {photoFilmTime(selected.placement.distance, length).toFixed(1)}s in film</p><button onClick={() => { seek(photoFilmTime(selected.placement!.distance, length)); previewHost?.scrollIntoView({block: 'start'}); }}>Preview photo moment</button><button onClick={() => { setPhotos(all => all.map(p => p.id === selected.id ? {...p, placement:p.previous, previous:undefined} : p)); setDraft(null); }}>Undo placement</button></>}
+        {selected.placement && <><p data-testid="confirmed-photo-location">{selected.illustrative ? 'Illustrative landmark association' : 'User placed · snapped to trail'}<br/>{unproject(selected.placement.projected).map(n => n.toFixed(5)).join(', ')} · {photoFilmTime(selected.placement.distance, length).toFixed(1)}s in film</p><button onClick={() => { seek(photoFilmTime(selected.placement!.distance, length)); previewHost?.scrollIntoView({block: 'start'}); }}>Preview photo moment</button><button onClick={() => { setPhotos(all => all.map(p => p.id === selected.id ? {...p, placement:p.previous, previous:undefined} : p)); setDraft(null); }}>Undo placement</button></>}
         <p className="photo-privacy">The original drop is retained separately from the snapped pin. Placement is your choice, not verified capture GPS. Use the slider to resolve a switchback.</p>
       </div>
     </div>}
-    {active && previewHost && createPortal(<figure className="photo-moment" data-testid="photo-moment" style={{opacity: Math.min(1, (1 - Math.abs(time! - photoFilmTime(active.placement!.distance, length))) / .2)}}><img src={active.url} alt={active.name}/><figcaption>{active.name} · User-placed photo moment</figcaption></figure>, previewHost)}
+    {active && previewHost && createPortal(<figure className="photo-moment" data-testid="photo-moment" style={{opacity: Math.min(1, (1 - Math.abs(time! - photoFilmTime(active.placement!.distance, length))) / .2)}}><img src={active.url} alt={active.name}/><figcaption>{active.name} · {active.illustrative ? `${active.author} · CC0 · illustrative view` : 'User-placed photo moment'}</figcaption></figure>, previewHost)}
   </section>;
 }

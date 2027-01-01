@@ -1,34 +1,33 @@
 # Progress recap and release readiness
 
-## Phase report
+## Current phase report
 
-- **Phase:** Milestone 1, Step 03 — first cinematic hike preview. In progress, not accepted as a finished film.
-- **Completed:** Half Dome sample choice; real public elevation and imagery; reconstructed OSM route; terrain draping, elevation profile and attribution; interactive terrain controls; 30-second distance-based route reveal; moving traveler; angled camera approach/follow and summit close-up; locally saved camera angles; continuous playback during manual orbit/pan/zoom; local photo import, confirmed trail-snapped placement and timed photo overlays; private Git history and documentation.
-- **Current increment:** local photo previews with draggable/keyboard pins, nearest-trail snapping, original-drop retention, placement review/cancel/undo and timed photo moments inside the 3D view.
-- **Remaining in this milestone:** ground-truth/visual alignment review, selection of three representative photographs, title/statistics/credits composition, actual vertical video encoding/download, phone playback and user acceptance. No invented activity duration or GPS timestamps.
-- **Created this increment:** PhotoStudio, photos.css, snapPhoto.ts, localPhoto.ts, photo unit tests and tools/photo-check.mjs. No new dependencies.
-- **Modified:** App, TerrainViewer, PlaybackControls, TerrainScene, browser checks, README, ROADMAP, CHANGELOG, Step 03 notes, deployment documentation and testing notes.
-- **Technologies:** existing React, TypeScript, Three.js, Vite, Vitest and Playwright.
-- **Concepts:** separate state for playback and camera control; tracking by vector displacement; authored camera path versus temporary user input; animation-frame timing; deployment versus source control.
-- **Checks:** 26 unit tests, dataset validation and production build passed. Chrome passed uninterrupted orbit/pan/zoom, continued route time, stable manual offset, restoring cinematic tracking, explicit pause, saved angles and reload persistence, summit zoom, local photo import/placement/undo/deletion/playback, mobile-width overflow and no external requests.
-- **Performance observation:** short headless Chrome interaction sample: 60 intervals, median 16.7 ms, p95/max 16.8 ms. This is local animation-frame cadence, not a general FPS guarantee or physical-phone test.
-- **Limitations:** real-world alignment remains unverified; sample is map reconstruction, not a recorded hike; arbitrary manual views can hide the traveler or enter terrain; Resume camera path returns directly to the authored pose; photo previews and placements clear on refresh; encoded output and native phones are untested; existing bundle-size advisory remains.
+- **Phase:** Milestone 1, Step 03 — first cinematic hike example. Implementation complete; physical-phone playback and user acceptance pending.
+- **Completed:** real public Half Dome elevation/imagery; reconstructed OSM route and exact terrain draping; inspection and elevation profile; 30-second distance-based animation; angled tracking/summit detail; saved camera angles; uninterrupted orbit/pan/zoom; local photo placement and snapping; three credited CC0 sample photos; title/statistics/photo/credits composition; local H.264 MP4 rendering, progress, cancel/retry, preview and download.
+- **Actual artifact:** `exports/half-dome-outdoor-passport.mp4`, approximately 25 MiB. Generated outputs stay out of Git; the source and three approved public sample images are committed.
+- **Verified output:** 30 s, 1080 × 1920, AVC/H.264, 900 frames, average 30 fps, no audio. `exports/half-dome-validation.json` records the encoded-file checks.
+- **Current checks:** 29 unit tests, data validation, production build, existing Chrome camera/photo regressions, actual encoded-film decoding/seeking/playback and active-encoding cancellation/retry pass. Decoded frames from opening, each photo, ascent and credits were visually inspected.
+- **Created this increment:** ExampleFilm, film composition/export modules, demo photo data helper, film tests, photo preparation/film-check scripts, three CC0 photographs/source catalog, and the film checkpoint document.
+- **Modified:** App, TerrainScene, PhotoStudio, styles, package/lockfile and project documentation.
+- **Technologies:** existing TypeScript/React/Three.js/Vite/Vitest/Playwright; browser Canvas/WebCodecs; newly added Mediabunny 1.66.8 (MPL-2.0).
+- **Concepts:** rendering versus encoding versus MP4 muxing; absolute frame timestamps; encoder backpressure; explicit canvas composition; photo provenance versus editorial landmark association.
+- **Architecture decision:** isolated export scene and lazy-loaded encoder keep video rendering independent of live playback and temporary camera input. The curated example uses default cameras and bundled photos; custom-session timeline export remains later work.
+- **Known limitations:** geographic alignment still needs real-world review; no recording timestamps/duration; photos are illustrative; personal imports clear on refresh; physical-phone playback and Safari encoding are untested; existing main-bundle size advisory remains.
 - **Known failing checks:** none at this checkpoint.
-- **Architecture decision:** keep the clock independent of OrbitControls and update the existing scene objects; mode changes, not pointer movement, trigger additional React state. Preserve the optimized terrain visibility checks.
-- **Costs:** no new dependencies, services or recurring cost. Release-provider and app-store costs require evaluation later.
-- **Next recommended work:** finish Step 03's photo composition and prove vertical video export before proceeding to passport features. Review concepts and obtain the user's confirmation before the next numbered step.
+- **Costs:** no hosting, paid service, uploaded personal media or recurring charge. The media dependency and sample photo sources are documented separately.
+- **Next step:** review the example on a phone and confirm the Step 03 checkpoint, then start Step 04 dashboard/interface design. No dashboard or public deployment is implemented.
 
 ## Roadmap at a glance
 
 | Steps | Work | Current status |
 | --- | --- | --- |
 | 01 | Choose adventure | Done; Half Dome demonstration |
-| 02 | Terrain/route accuracy | Prototype and numerical checks done; real-world review open |
-| 03 | First 30-second cinematic film | Interactive preview and local photo placement done; final composition/export/phone acceptance open |
-| 04–06 | Passport UI, personal library, collections | Planned |
-| 07–09 | Connected trips, editor, export/sharing | Planned |
-| 10 | Small private web beta | Planned; deployment not configured |
+| 02 | Terrain/route accuracy | Prototype/numerical checks done; real-world review open |
+| 03 | First 30-second cinematic film | Example implemented, rendered and validated; phone/user acceptance open |
+| 04–06 | Dashboard/passport, personal library, collections | Planned; dashboard is the requested next phase |
+| 07–09 | Connected trips, editor, expanded export/sharing | Planned |
+| 10 | Small private web beta | Planned; hosting not configured |
 | 11 | Mobile activity tracker prototype | Planned |
 | 12 | Feedback and future scope | Planned |
 
-The app already has a browser-based foundation. Packaging and hosting are distinct from finishing its product features. See [deployment plan](deployment.md) for the concrete web-first release sequence and official technical references. This planning review does not advance the implementation milestone.
+See [film checkpoint](step-03-film.md) for reproduction/validation and [deployment plan](deployment.md) for the separate web-first release sequence. Source control and a finished local example do not publish the application online.

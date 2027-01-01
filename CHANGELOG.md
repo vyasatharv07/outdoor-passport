@@ -1,5 +1,14 @@
 # Changelog
 
+## Step 03 — Completed example film (implementation checkpoint)
+
+- Bundled three CC0 landmark photographs with creators, source URLs, licenses and retrieval records.
+- Added Load example photos without changing personal-import behavior; marked example associations as illustrative.
+- Added title/statistics/photo/credits composition and exact-frame local MP4 encoding via Mediabunny 1.66.8 (MPL-2.0), loaded only when exporting.
+- Added an isolated export scene, progress, cancel/retry, video preview and MP4 download.
+- Generated and verified 30 s / 1080 × 1920 / H.264 / 900 frames / 30 fps with no audio or remote export requests; decoded and inspected six film positions.
+- 29 unit tests, dataset checks, production build, camera/photo browser regressions and export validation pass. Physical-phone playback/user acceptance remain pending; dashboard is next, not deployed.
+
 ## Step 03 — User-placed photo moments
 
 - Added local JPEG/PNG/WebP previews, capped at eight images, with originals unchanged and no uploads.
