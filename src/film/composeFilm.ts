@@ -1,3 +1,4 @@
+import { formatDistance, formatHeight, distanceValue, distanceUnit, type UnitSystem } from '../preferences/units';
 import type { Dataset } from '../domain';
 import type { DemoPhoto } from '../photos/demoPhotos';
 import { createRouteTimeline } from '../timeline/routeTimeline';
@@ -6,7 +7,7 @@ export function filmPhotoAt(photos: readonly DemoPhoto[], time: number) {
   return photos.filter(p => Math.abs(time - p.filmTime) <= 1.5).sort((a,b) => Math.abs(time-a.filmTime)-Math.abs(time-b.filmTime))[0];
 }
 
-export function createFilmComposer(data: Dataset, photos: readonly DemoPhoto[], images: readonly HTMLImageElement[]) {
+export function createFilmComposer(data: Dataset, photos: readonly DemoPhoto[], images: readonly HTMLImageElement[], units: UnitSystem = 'imperial') {
   const canvas = document.createElement('canvas'); canvas.width=FILM.width; canvas.height=FILM.height;
   const ctx=canvas.getContext('2d', {alpha:false});
   if (!ctx) throw new Error('The video canvas could not start.');
@@ -25,7 +26,7 @@ export function createFilmComposer(data: Dataset, photos: readonly DemoPhoto[], 
     text('YOSEMITE  ·  MIST TRAIL  ·  RECONSTRUCTED EXAMPLE',72,365,21,'#dfd9bf');
     if (time<4.5) {
       ctx.fillStyle='#f8f5e9e8';ctx.fillRect(72,1350,936,250);
-      text(`${(data.route.oneWayDistance/1000).toFixed(1)} km`,108,1440,72,'#193c2e',true);
+      text(formatDistance(data.route.oneWayDistance, units),108,1440,72,'#193c2e',true);
       text('MAPPED OUTWARD ROUTE',108,1485,23,'#193c2e');
       text('30 seconds',575,1440,65,'#193c2e',true);
       text('A CINEMATIC PREVIEW',575,1485,23,'#193c2e');
@@ -46,8 +47,8 @@ export function createFilmComposer(data: Dataset, photos: readonly DemoPhoto[], 
       text('Illustrative view · not verified capture location',x+6,y+h+111,20,'#45604f');
       ctx.globalAlpha=1;
     }
-    text(`${(frame.distance/1000).toFixed(1)} / ${(data.route.oneWayDistance/1000).toFixed(1)} km`,72,1780,34);
-    text(`${Math.round(frame.elevation).toLocaleString()} m · DEM elevation`,570,1780,28);
+    text(`${distanceValue(frame.distance, units).toFixed(1)} / ${distanceValue(data.route.oneWayDistance, units).toFixed(1)} ${distanceUnit(units)}`,72,1780,34);
+    text(`${formatHeight(frame.elevation, units)} · DEM elevation`,570,1780,28);
     ctx.fillStyle='#ffffff45';ctx.fillRect(72,1812,936,5);ctx.fillStyle='#efac68';ctx.fillRect(72,1812,936*frame.progress,5);
     text('USGS 3DEP · USDA NAIP · © OpenStreetMap contributors',72,1865,21);
     if(time>=27) {
@@ -55,7 +56,7 @@ export function createFilmComposer(data: Dataset, photos: readonly DemoPhoto[], 
       text('OUTDOOR PASSPORT',72,150,29,'#31523f');
       text('A closer look.',72,290,100,'#193c2e',true);
       text('Half Dome · Yosemite',72,370,40,'#31523f',true);
-      text(`${(data.route.oneWayDistance/1000).toFixed(1)} km outward · ${(data.route.roundTripDistance/1000).toFixed(1)} km mapped round trip`,72,500,32,'#193c2e');
+      text(`${formatDistance(data.route.oneWayDistance, units)} outward · ${formatDistance(data.route.roundTripDistance, units)} mapped round trip`,72,500,32,'#193c2e');
       text('Reconstructed route. No recorded hiking duration.',72,558,28,'#31523f');
       text('SAMPLE PHOTOGRAPHY',72,730,27,'#31523f');
       photos.forEach((p,i)=>{text(`${p.title} — ${p.author}`,72,800+i*95,29,'#193c2e');text('CC0 1.0 · Wikimedia Commons',72,837+i*95,23,'#31523f');});

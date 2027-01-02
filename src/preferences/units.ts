@@ -1,0 +1,10 @@
+export type UnitSystem = 'imperial' | 'metric';
+export const UNIT_STORAGE_KEY = 'outdoor-passport-units-v1';
+export const distanceUnit = (units: UnitSystem) => units === 'imperial' ? 'mi' : 'km';
+export const heightUnit = (units: UnitSystem) => units === 'imperial' ? 'ft' : 'm';
+export const distanceValue = (meters: number, units: UnitSystem) => meters / (units === 'imperial' ? 1609.344 : 1000);
+export const heightValue = (meters: number, units: UnitSystem) => units === 'imperial' ? meters / 0.3048 : meters;
+export const heightToMeters = (value: number, units: UnitSystem) => units === 'imperial' ? value * 0.3048 : value;
+export const formatDistance = (meters: number, units: UnitSystem, digits = 1) => `${distanceValue(meters, units).toFixed(digits)} ${distanceUnit(units)}`;
+export const formatHeight = (meters: number, units: UnitSystem, digits = 0) => `${heightValue(meters, units).toLocaleString('en-US', {minimumFractionDigits: digits, maximumFractionDigits: digits})} ${heightUnit(units)}`;
+export const parseUnits = (stored: string | null): UnitSystem => stored === 'metric' ? 'metric' : 'imperial';

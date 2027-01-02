@@ -1,10 +1,11 @@
 import { BufferTarget, CanvasSource, Mp4OutputFormat, Output, Quality, canEncodeVideo } from 'mediabunny';
+import type { UnitSystem } from '../preferences/units';
 import type { Dataset, TerrainGrid } from '../domain';
 import { TerrainScene } from '../rendering/TerrainScene';
 import { demoPhotos } from '../photos/demoPhotos';
 import { createFilmComposer, FILM } from './composeFilm';
 
-export async function exportExampleFilm(data: Dataset, grid: TerrainGrid, signal: AbortSignal, progress:(frame:number)=>void): Promise<Blob> {
+export async function exportExampleFilm(data: Dataset, grid: TerrainGrid, signal: AbortSignal, progress:(frame:number)=>void, units: UnitSystem = 'imperial'): Promise<Blob> {
   if (!await canEncodeVideo('avc',{width:FILM.width,height:FILM.height,frameRate:FILM.fps})) throw new Error('This browser cannot encode 1080p H.264. Try current desktop Chrome or Edge.');
   signal.throwIfAborted();
   const photos=demoPhotos(data);
@@ -25,7 +26,7 @@ export async function exportExampleFilm(data: Dataset, grid: TerrainGrid, signal
       catch(e){clearTimeout(timeout);signal.removeEventListener('abort',abort);reject(e);}
     });
     signal.throwIfAborted();
-    const composer=createFilmComposer(data,photos,images);
+    const composer=createFilmComposer(data,photos,images,units);
     output=new Output({format:new Mp4OutputFormat({fastStart:'in-memory'}),target:new BufferTarget()});
     const video=new CanvasSource(composer.canvas,{codec:'avc',quality:new Quality({bitrate:8_000_000}),keyFrameInterval:2});
     output.addVideoTrack(video,{frameRate:FILM.fps});

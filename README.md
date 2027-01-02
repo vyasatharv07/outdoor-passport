@@ -12,7 +12,7 @@ Implemented:
 
 - Local 10 × 10 km terrain package in WGS84 / UTM zone 11N.
 - Aerial, shaded relief, and wireframe views.
-- Connected Half Dome route via the Mist Trail; approximately 23 km round trip.
+- Connected Half Dome route via the Mist Trail; approximately 14.3 mi (23 km) round trip.
 - Landmark viewpoints, terrain coordinate/elevation inspection, and elevation profile.
 - Adjustable vertical exaggeration and route display clearance.
 - Source attribution, downloadable reconstructed GPX, and accuracy diagnostics.
@@ -125,3 +125,7 @@ Application source has no public open-source license selected yet. Dataset permi
 ## Roadmap and learning
 
 See [ROADMAP.md](ROADMAP.md) for the numbered checklist, [CHANGELOG.md](CHANGELOG.md) for changes, and [Step 02 notes](docs/step-02.md) for learning questions and current limitations.
+
+## Measurement units
+
+Imperial (miles and feet) is the default. Use the **Units** menu to switch to metric (kilometers and meters); the browser remembers your choice. Route statistics, elevation profiles, photo placement, inspection and film captions share this preference. A video keeps the units selected when rendering starts; render again to change an existing video. Source coordinates and geographic calculations retain their original units internally.

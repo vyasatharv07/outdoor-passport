@@ -1,6 +1,8 @@
 import { chromium, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
 import { Input, BufferSource, ALL_FORMATS } from 'mediabunny';
+const units=process.env.FILM_UNITS === 'metric' ? 'metric' : 'imperial';
+const suffix=units === 'metric' ? '-metric' : '';
 await fs.mkdir('exports',{recursive:true});await fs.mkdir('test-results',{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true});
 try {
@@ -10,6 +12,7 @@ try {
  page.on('request',r=>{if(!['http://127.0.0.1:5173','blob:','data:'].some(prefix=>r.url().startsWith(prefix)))external.push(r.url());});
  await page.goto('http://127.0.0.1:5173');
  await page.getByText('Unfolding the landscape…').waitFor({state:'hidden',timeout:60000});
+ await page.getByRole('combobox',{name:'Measurement units'}).selectOption(units);
  // Cancel cleanly, then render the full file using the same visible product controls.
  await page.getByRole('button',{name:'Render example MP4',exact:true}).click();
  await expect.poll(async()=>Number(await page.locator('.example-film progress').getAttribute('value')),{timeout:60000}).toBeGreaterThan(0);
@@ -20,8 +23,8 @@ try {
  try { await Promise.race([page.getByRole('link',{name:'Download 30-second MP4',exact:true}).waitFor({timeout:600000}), page.locator('.example-film [role=alert]').waitFor({timeout:600000}).then(async()=>{throw new Error(await page.locator('.example-film [role=alert]').textContent());})]); }finally{clearInterval(timer);}
  const downloadPromise=page.waitForEvent('download');
  await page.getByRole('link',{name:'Download 30-second MP4',exact:true}).click();
- const download=await downloadPromise;await download.saveAs('exports/half-dome-outdoor-passport.mp4');
- const input=new Input({source:new BufferSource(await fs.readFile('exports/half-dome-outdoor-passport.mp4')),formats:ALL_FORMATS});
+ const download=await downloadPromise;await download.saveAs(`exports/half-dome-outdoor-passport${suffix}.mp4`);
+ const input=new Input({source:new BufferSource(await fs.readFile(`exports/half-dome-outdoor-passport${suffix}.mp4`)),formats:ALL_FORMATS});
  const videoTrack=await input.getPrimaryVideoTrack();
  const stats=await videoTrack.computePacketStats();
  const metadata={duration:await input.computeDuration(),width:videoTrack.displayWidth,height:videoTrack.displayHeight,codec:videoTrack.codec,audioTracks:(await input.getAudioTracks()).length,...stats};
@@ -38,7 +41,7 @@ try {
   expect(pixels).toBeGreaterThan(100);
   // Save the decoded film frame itself at native resolution for visual review.
   const png=await video.evaluate(element=>{const c=document.createElement('canvas');c.width=1080;c.height=1920;c.getContext('2d').drawImage(element,0,0);return c.toDataURL('image/png').split(',')[1];});
-  await fs.writeFile(`test-results/film-${time.toFixed(1)}.png`,Buffer.from(png,'base64'));
+  await fs.writeFile(`test-results/film${suffix}-${time.toFixed(1)}.png`,Buffer.from(png,'base64'));
  }
  await video.evaluate(element=>{element.currentTime=0;return element.play();});
  await expect.poll(()=>video.evaluate(element=>element.currentTime)).toBeGreaterThan(.3);
@@ -48,6 +51,6 @@ try {
  await page.setViewportSize({width:390,height:844});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
  expect(errors).toEqual([]);expect(external).toEqual([]);
- await fs.writeFile('exports/half-dome-validation.json',JSON.stringify({...metadata,decodedTimes:[2,...moments,20,28],browser:'Headless Chrome on local computer; not a physical phone test'},null,2)+'\n');
+ await fs.writeFile(`exports/half-dome-validation${suffix}.json`,JSON.stringify({...metadata,units,decodedTimes:[2,...moments,20,28],browser:'Headless Chrome on local computer; not a physical phone test'},null,2)+'\n');
  console.log('Film checks passed:',metadata);
 } finally {await browser.close();}

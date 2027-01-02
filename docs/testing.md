@@ -18,7 +18,7 @@
 - Confirm the network panel shows no third-party requests during ordinary viewing.
 - Visually compare landmark and route alignment; document discrepancies (user review pending).
 
-Numerical consistency does not establish surveyed geographic accuracy. No frame-rate, GPU-memory, phone playback or video export benchmark has been performed.
+Numerical consistency does not establish surveyed geographic accuracy. Physical-phone playback and GPU-memory benchmarking remain unverified; later sections describe local browser and encoded-film checks.
 
 ## Verification results
 
@@ -39,3 +39,7 @@ Run `node tools/photo-check.mjs` with the local dev server running. It uses the 
 ## Encoded example film
 
 `npm run film:check` requires local Chrome and the dev server. It cancels an active render, retries, saves the MP4, parses its track/packet metadata, verifies 30 s / 1080 × 1920 / 900 frames / 30 fps / AVC / no audio, decodes six selected positions and checks actual playback. It also verifies bundled illustrative photo loading and narrow layout. The artifact and decoded screenshots are ignored by Git. Physical-phone acceptance is a separate manual check.
+
+## Measurement preference
+
+The suite now includes 33 unit tests, including exact mile/foot conversion, inverse conversion, preference defaults and imperial/metric film composition. `node tools/units-check.mjs` verifies both systems across statistics, profiles, inspection, photo placement, accuracy and export labels; it checks that changing units leaves route position unchanged, survives refresh and fits a 390 px viewport. `FILM_UNITS=metric node tools/film-check.mjs` generates and validates a separate metric video.

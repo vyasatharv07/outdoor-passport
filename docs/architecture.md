@@ -6,7 +6,7 @@ OSM nodes and ways form a connected graph. Dijkstra paths through explicit via-p
 
 React owns interface state. TerrainScene owns and disposes GPU resources. Geometry calculations are independent of React and Three.js. Height exaggeration is a display transform; source elevations and distance statistics do not change. A local origin reduces floating-point magnitudes.
 
-The browser loads only bundled local assets. There is no backend or persistent personal library. Step 03 now adds a pure timeline evaluator and a preview clock. The renderer exposes setFilmTime to draw a route prefix and interpolated marker. Existing geometry, source data and inspection mode are preserved. Camera choreography, photograph composition and export are still pending.
+The browser loads only bundled local assets. There is no backend or persistent personal library. Step 03 now adds a pure timeline evaluator and a preview clock. The renderer exposes setFilmTime to draw a route prefix and interpolated marker. Existing geometry, source data and inspection mode are preserved. Camera choreography, photograph composition and curated example export are implemented below.
 
 ## Photo placement increment
 
@@ -15,3 +15,7 @@ The browser loads only bundled local assets. There is no backend or persistent p
 ## Curated example export
 
 `ExampleFilm` owns progress, cancellation and result URL lifetime. `exportFilm` is dynamically imported; it creates an isolated TerrainScene and sends exactly 900 synchronously composed frames to Mediabunny/WebCodecs. `composeFilm` draws the full film layout, including source-qualified statistics and credits, into one canvas. `demoPhotos` derives illustrative landmark timing from the same route distance model and uses bundled source records. This is a curated example exporter, not yet an arbitrary timeline/project exporter.
+
+## Measurement presentation
+
+`preferences/units.ts` converts meters to miles/feet or kilometers/meters only at the presentation boundary. The React units provider defaults to imperial and saves the choice in localStorage, with a session-only fallback when storage is unavailable. Terrain, snapping, camera and timeline calculations remain in meters. Film composition receives a unit-system snapshot so a preference change during encoding cannot mix units within a video.

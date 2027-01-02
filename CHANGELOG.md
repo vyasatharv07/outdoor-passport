@@ -1,5 +1,12 @@
 # Changelog
 
+## Step 03 — Measurement preference
+
+- Defaulted displayed distances and heights to miles and feet; added a browser-saved metric switch.
+- Applied the preference to statistics, profiles, inspection, photo placement and film captions while retaining metric geographic calculations.
+- Snapshot export units at render start and label completed videos with their rendered units.
+- Added conversion/composition tests and browser checks for preference persistence, unchanged route position and narrow layout.
+
 ## Step 03 — Completed example film (implementation checkpoint)
 
 - Bundled three CC0 landmark photographs with creators, source URLs, licenses and retrieval records.

@@ -29,7 +29,7 @@ Mediabunny 1.66.8 supplies H.264 encoding integration and MP4 muxing through bro
 
 0–5s: title and approach. 5–25s: outward ascent, with 3-second photo windows centered on the mapped Vernal Fall, Nevada Fall and Half Dome associations. 25–27s: summit detail. 27–30s: credits.
 
-The overlay distinguishes 11.5 km mapped outward route from 23.0 km mapped round trip. Elevation is derived from the DEM. It does not invent hiking duration, activity timestamps, surveyed accuracy or exact photo capture coordinates. The export is the curated example using default cameras and bundled photos; exporting arbitrary session edits belongs to subsequent editor work.
+The overlay distinguishes 7.1 mi mapped outward route from 14.3 mi mapped round trip by default (11.5 km and 23.0 km in metric). Elevation is derived from the DEM. It does not invent hiking duration, activity timestamps, surveyed accuracy or exact photo capture coordinates. The export is the curated example using default cameras and bundled photos; exporting arbitrary session edits belongs to subsequent editor work.
 
 ## Validation and review
 
@@ -46,3 +46,5 @@ The overlay distinguishes 11.5 km mapped outward route from 23.0 km mapped round
 Created `ExampleFilm.tsx`, `film/composeFilm.ts`, `film/exportFilm.ts`, `photos/demoPhotos.ts`, film tests, photo preparation and film-check scripts, three local images and provenance records. Updated TerrainScene, PhotoStudio, App, styles, dependency lockfile and project documentation. Added Mediabunny under MPL-2.0; no service account, paid service or recurring charge.
 
 The next numbered step is Step 04: design the dashboard/passport interface. First inspect the example on a phone and confirm the Step 03 checkpoint. Keep the original sequential teaching workflow; this deliverable does not imply acceptance or authorization for public hosting.
+
+The Units menu controls film captions as well as the app. Each render keeps its starting preference. `FILM_UNITS=metric node tools/film-check.mjs` validates a separate metric artifact; the normal command produces the imperial example.

@@ -1,3 +1,5 @@
+import { useUnits } from '../preferences/UnitsContext';
+import { formatDistance } from '../preferences/units';
 import { useMemo } from 'react';
 import type { CameraAngle } from '../timeline/cameraAngles';
 import type { RoutePoint } from '../domain';
@@ -9,6 +11,7 @@ export function PlaybackControls({ points, playback, ready, cameraAngles, onSave
   cameraAngles: readonly CameraAngle[]; onSaveAngle: () => void; onRemoveAngle: (time: number) => void; angleStorageFailed: boolean;
   points: RoutePoint[]; playback: ReturnType<typeof usePlayback>; ready: boolean;
 }) {
+  const {units} = useUnits();
   const evaluate = useMemo(() => createRouteTimeline(points), [points]);
   const state = evaluate(playback.time ?? 0);
   const phase = playback.time === null ? 'Full route · inspection view' : state.phase === 'start' ? 'Approaching the trail' : state.phase === 'ascent' ? 'Following the ascent' : 'Summit close-up';
@@ -28,6 +31,6 @@ export function PlaybackControls({ points, playback, ready, cameraAngles, onSave
       <div className="camera-angle-list" aria-label="Saved camera angles">{cameraAngles.map(angle => <span key={angle.time}><button onClick={() => playback.seek(angle.time)} aria-label={`Visit angle at ${angle.time.toFixed(1)} seconds`}>{angle.time.toFixed(1)}s · {Math.round((angle.time - 5) / 20 * 100)}%</button><button onClick={() => onRemoveAngle(angle.time)} aria-label={`Remove angle at ${angle.time.toFixed(1)} seconds`}>×</button></span>)}</div>
       <small role="status">{angleStorageFailed ? 'Angles are kept for this session only; browser storage is unavailable.' : `${cameraAngles.length} saved ${cameraAngles.length === 1 ? 'angle' : 'angles'} · stored in this browser.`} Opening angles attach to 5s; summit angles attach to 25s.</small>
     </div>
-    <div className="playback-caption"><span data-testid="playback-phase">{phase}{manualCamera ? ' · Your view is tracking' : ''}</span><span data-testid="route-progress">{playback.time === null ? 'No autoplay · press Play or scrub to begin' : `${Math.round(state.progress * 100)}% · ${(state.distance / 1000).toFixed(2)} km of ${(points.at(-1)!.distance / 1000).toFixed(2)} km`}</span></div>
+    <div className="playback-caption"><span data-testid="playback-phase">{phase}{manualCamera ? ' · Your view is tracking' : ''}</span><span data-testid="route-progress">{playback.time === null ? 'No autoplay · press Play or scrub to begin' : `${Math.round(state.progress * 100)}% · ${formatDistance(state.distance, units, 2)} of ${formatDistance(points.at(-1)!.distance, units, 2)}`}</span></div>
   </section>;
 }
