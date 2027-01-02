@@ -3,7 +3,7 @@ import type { UnitSystem } from '../preferences/units';
 import type { Dataset, TerrainGrid } from '../domain';
 import { TerrainScene } from '../rendering/TerrainScene';
 import { demoPhotos } from '../photos/demoPhotos';
-import { createFilmComposer, FILM } from './composeFilm';
+import { createFilmComposer, FILM, filmPhotoAt } from './composeFilm';
 
 export async function exportExampleFilm(data: Dataset, grid: TerrainGrid, signal: AbortSignal, progress:(frame:number)=>void, units: UnitSystem = 'imperial'): Promise<Blob> {
   if (!await canEncodeVideo('avc',{width:FILM.width,height:FILM.height,frameRate:FILM.fps})) throw new Error('This browser cannot encode 1080p H.264. Try current desktop Chrome or Edge.');
@@ -35,7 +35,9 @@ export async function exportExampleFilm(data: Dataset, grid: TerrainGrid, signal
     for(let frame=0;frame<FILM.frames;frame++) {
       signal.throwIfAborted();
       const time=frame/FILM.fps;
-      composer.draw(scene!.renderFilmFrame(time,FILM.width,FILM.height),time);
+      const terrain=scene!.renderFilmFrame(time,FILM.width,FILM.height);
+      const photo=filmPhotoAt(photos,time);
+      composer.draw(terrain,time,photo ? scene!.projectTrailPoint(photo.placement) : undefined);
       await video.add(time,1/FILM.fps);
       if(frame%10===0){progress(frame+1);await new Promise(resolve=>setTimeout(resolve,0));}
     }

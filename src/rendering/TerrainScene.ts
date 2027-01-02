@@ -376,6 +376,7 @@ export class TerrainScene {
       }
       this.labelsDirty = false;
       this.labelRenderer.render(this.scene, this.camera);
+      this.renderListeners.forEach(listener => listener());
       this.renderer.domElement.dataset.rendered = 'true';
       this.renderer.domElement.dataset.cameraMode = this.manualCamera ? 'manual' : 'automatic';
       this.renderer.domElement.dataset.cameraOffset = this.camera.position.clone().sub(this.controls.target).toArray().join(',');
@@ -385,6 +386,20 @@ export class TerrainScene {
       this.host.style.setProperty('--compass-angle', `${Math.atan2(this.camera.position.x - this.controls.target.x, this.camera.position.z - this.controls.target.z)}rad`);
     });
   };
+
+  private renderListeners = new Set<() => void>();
+  subscribeRender(listener: () => void) {
+    this.renderListeners.add(listener);
+    return () => { this.renderListeners.delete(listener); };
+  }
+
+  projectTrailPoint(point: { projected: [number, number]; elevation: number }) {
+    const position = this.position(...point.projected, point.elevation, this.settings.routeOffset + 8);
+    const projected = position.project(this.camera);
+    const size = this.renderer.getSize(new THREE.Vector2());
+    return { x: (projected.x + 1) * size.x / 2, y: (1 - projected.y) * size.y / 2,
+      visible: projected.z >= -1 && projected.z <= 1 && Math.abs(projected.x) < .98 && Math.abs(projected.y) < .98 };
+  }
 
   /** Render synchronously into an isolated export scene; no preview clock or DOM labels. */
   renderFilmFrame(time: number, width: number, height: number): HTMLCanvasElement {
@@ -408,7 +423,7 @@ export class TerrainScene {
   }
 
   dispose() {
-    this.alive = false; cancelAnimationFrame(this.frame);
+    this.alive = false; this.renderListeners.clear(); cancelAnimationFrame(this.frame);
     this.observer.disconnect(); this.controls.dispose();
     this.renderer.domElement.removeEventListener('pointerdown', this.pointerDown);
     this.renderer.domElement.removeEventListener('pointerup', this.pointerUp);

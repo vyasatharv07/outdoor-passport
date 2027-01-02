@@ -1,5 +1,13 @@
 # Changelog
 
+## Trail-anchored photo reveal
+
+- Replaced the fixed bottom photo overlay with compact cards connected to their projected trail positions.
+- Added smooth film-time scale/lift/fade, rounded photo frames, subtle shadows and mobile sizing.
+- Updated the MP4 composition to use the same placement/easing helpers and current export camera projection.
+- Preview anchors track camera movement through render subscriptions without an extra animation loop; reduced-motion preferences suppress lift/scale.
+- 35 unit tests, data/build checks, photo workflow checks and actual MP4 validation pass. Physical-phone testing remains open.
+
 ## Step 03 — Measurement preference
 
 - Defaulted displayed distances and heights to miles and feet; added a browser-saved metric switch.

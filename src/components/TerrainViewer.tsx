@@ -6,8 +6,9 @@ import { Icon } from './Icon';
 
 export type ViewCommand = { type: 'overview' | 'top' | 'summit' | 'landmark' | 'point' | 'save-angle' | 'follow'; value?: string | number; sequence: number };
 
-export function TerrainViewer({ data, grid, settings, command, onInspection, filmTime, onReadyChange, onInteraction, cameraAngles, onSaveAngle, onManualCameraChange }: {
+export function TerrainViewer({ data, grid, settings, command, onInspection, filmTime, onReadyChange, onInteraction, cameraAngles, onSaveAngle, onManualCameraChange, onScene }: {
   data: Dataset; grid: TerrainGrid; settings: SceneSettings; command: ViewCommand;
+  onScene: (scene: TerrainScene | null) => void;
   onInspection: (value: Inspection) => void;
   filmTime: number | null;
   cameraAngles: readonly CameraAngle[];
@@ -26,10 +27,11 @@ export function TerrainViewer({ data, grid, settings, command, onInspection, fil
       scene.current = new TerrainScene(host.current, grid, data, settings, onInspection,
         () => { setReady(true); onReadyChange(true); },
         message => { setError(message); onReadyChange(false); }, onInteraction, onManualCameraChange);
+      onScene(scene.current);
     } catch {
       setError('The 3D viewer could not start. Enable graphics acceleration in a WebGL2-capable browser, then reload.');
     }
-    return () => { scene.current?.dispose(); scene.current = null; };
+    return () => { onScene(null); scene.current?.dispose(); scene.current = null; };
     // Dataset lifetime owns the graphics resources; settings are applied below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, grid, onInspection, onReadyChange, onInteraction, onManualCameraChange]);

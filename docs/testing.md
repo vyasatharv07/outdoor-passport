@@ -43,3 +43,7 @@ Run `node tools/photo-check.mjs` with the local dev server running. It uses the 
 ## Measurement preference
 
 The suite now includes 33 unit tests, including exact mile/foot conversion, inverse conversion, preference defaults and imperial/metric film composition. `node tools/units-check.mjs` verifies both systems across statistics, profiles, inspection, photo placement, accuracy and export labels; it checks that changing units leaves route position unchanged, survives refresh and fits a 390 px viewport. `FILM_UNITS=metric node tools/film-check.mjs` generates and validates a separate metric video.
+
+## Trail photo reveal
+
+`node tools/photo-moment-check.mjs` checks compact card dimensions, anchor movement during camera orbit, a narrow viewport and reduced-motion rendering. The suite now has 35 tests including deterministic reveal easing and frame bounds. The photo workflow regression and regenerated imperial MP4 both pass; decoded photo frames were visually reviewed.

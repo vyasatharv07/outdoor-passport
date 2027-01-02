@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { useUnits } from '../preferences/UnitsContext';
 import { formatDistance, formatHeight, heightToMeters, heightUnit } from '../preferences/units';
 import { createPortal } from 'react-dom';
+import type { TerrainScene } from '../rendering/TerrainScene';
+import { PhotoMoment } from './PhotoMoment';
 import type { Dataset, XY } from '../domain';
 import { activePhotoIndex, photoFilmTime, photoSnapOptions, type PhotoPlacement } from '../geography/snapPhoto';
 import { unproject } from '../geography/coordinates';
@@ -13,7 +15,8 @@ import '../photos.css';
 type Photo = { illustrative?: boolean; author?: string; id: string; name: string; url: string; placement?: PhotoPlacement; previous?: PhotoPlacement };
 type Draft = { photoId: string; choices: PhotoPlacement[]; chosen: number };
 
-export function PhotoStudio({ data, time, pause, seek, previewHost }: {
+export function PhotoStudio({ data, time, pause, seek, previewHost, scene }: {
+  scene: TerrainScene | null;
   previewHost: HTMLElement | null;
   data: Dataset; time: number | null; pause: () => void; seek: (time: number) => void;
 }) {
@@ -117,6 +120,6 @@ export function PhotoStudio({ data, time, pause, seek, previewHost }: {
         <p className="photo-privacy">The original drop is retained separately from the snapped pin. Placement is your choice, not verified capture GPS. Use the slider to resolve a switchback.</p>
       </div>
     </div>}
-    {active && previewHost && createPortal(<figure className="photo-moment" data-testid="photo-moment" style={{opacity: Math.min(1, (1 - Math.abs(time! - photoFilmTime(active.placement!.distance, length))) / .2)}}><img src={active.url} alt={active.name}/><figcaption>{active.name} · {active.illustrative ? `${active.author} · CC0 · illustrative view` : 'User-placed photo moment'}</figcaption></figure>, previewHost)}
+    {active && previewHost && scene && createPortal(<PhotoMoment scene={scene} photo={active} time={time!} center={photoFilmTime(active.placement!.distance, length)}/>, previewHost)}
   </section>;
 }

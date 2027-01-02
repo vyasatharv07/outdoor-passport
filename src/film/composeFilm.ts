@@ -1,4 +1,5 @@
 import { formatDistance, formatHeight, distanceValue, distanceUnit, type UnitSystem } from '../preferences/units';
+import { momentLayout, momentReveal, type ScreenAnchor } from '../photos/momentLayout';
 import type { Dataset } from '../domain';
 import type { DemoPhoto } from '../photos/demoPhotos';
 import { createRouteTimeline } from '../timeline/routeTimeline';
@@ -15,7 +16,7 @@ export function createFilmComposer(data: Dataset, photos: readonly DemoPhoto[], 
   const text=(value:string,x:number,y:number,size:number,color='#fff8e8',serif=false) => {
     ctx.fillStyle=color;ctx.font=`${size}px ${serif?'Georgia':'Arial'}`;ctx.fillText(value,x,y);
   };
-  return {canvas, draw(terrain: HTMLCanvasElement, time:number) {
+  return {canvas, draw(terrain: HTMLCanvasElement, time:number, anchor?: ScreenAnchor) {
     const frame=route(time);
     ctx.globalAlpha=1;ctx.drawImage(terrain,0,0);
     const top=ctx.createLinearGradient(0,0,0,640);top.addColorStop(0,'#102c23f5');top.addColorStop(1,'#102c2300');ctx.fillStyle=top;ctx.fillRect(0,0,1080,640);
@@ -33,19 +34,27 @@ export function createFilmComposer(data: Dataset, photos: readonly DemoPhoto[], 
       text('Sample photos · illustrative landmark associations',108,1550,24,'#45604f');
     }
     const photo=filmPhotoAt(photos,time);
-    if(photo && time<27) {
+    if(photo && time<27 && anchor?.visible) {
       const img=images[photos.indexOf(photo)];
-      const alpha=Math.min(1,(1.5-Math.abs(time-photo.filmTime))/.3);
-      ctx.globalAlpha=alpha;
-      const w=880, h=Math.min(540,w*img.height/img.width), x=100,y=1040;
-      ctx.fillStyle='#f8f5e9';ctx.fillRect(x-18,y-18,w+36,h+138);
-      const scale=Math.min(w/img.width,h/img.height);
-      ctx.fillStyle='#1d352b';ctx.fillRect(x,y,w,h);
-      ctx.drawImage(img,x+(w-img.width*scale)/2,y,img.width*scale,img.height*scale);
-      text(photo.title,x+6,y+h+46,38,'#193c2e',true);
-      text(`${photo.author} · CC0 1.0`,x+6,y+h+82,22,'#45604f');
-      text('Illustrative view · not verified capture location',x+6,y+h+111,20,'#45604f');
-      ctx.globalAlpha=1;
+      const reveal=momentReveal(time,photo.filmTime,1.5);
+      const w=390, imageHeight=235, h=338;
+      const layout=momentLayout(anchor,1080,1920,w,h,reveal,420,240);
+      ctx.save();ctx.globalAlpha=reveal;
+      ctx.strokeStyle='#fff8e8';ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(anchor.x,anchor.y);
+      ctx.quadraticCurveTo(anchor.x,layout.endY+40,layout.endX,layout.endY);ctx.stroke();
+      ctx.beginPath();ctx.arc(anchor.x,anchor.y,8,0,Math.PI*2);ctx.fillStyle='#edb678';ctx.fill();ctx.stroke();
+      ctx.translate(layout.x+w*.85,layout.y+h);ctx.scale(layout.scale,layout.scale);ctx.translate(-w*.85,-h);
+      ctx.shadowColor='#102b2355';ctx.shadowBlur=24;ctx.shadowOffsetY=10;
+      ctx.fillStyle='#fff8ee';ctx.beginPath();ctx.roundRect(0,0,w,h,12);ctx.fill();
+      ctx.shadowColor='transparent';
+      const scale=Math.max((w-16)/img.width,imageHeight/img.height);
+      ctx.save();ctx.beginPath();ctx.roundRect(8,8,w-16,imageHeight,5);ctx.clip();
+      ctx.drawImage(img,8+(w-16-img.width*scale)/2,8+(imageHeight-img.height*scale)/2,img.width*scale,img.height*scale);ctx.restore();
+      text(photo.title,16,imageHeight+40,30,'#193c2e',true);
+      text(`${photo.author} · CC0`,16,imageHeight+68,18,'#45604f');
+      text('Illustrative landmark view',16,imageHeight+90,17,'#45604f');
+      ctx.restore();
     }
     text(`${distanceValue(frame.distance, units).toFixed(1)} / ${distanceValue(data.route.oneWayDistance, units).toFixed(1)} ${distanceUnit(units)}`,72,1780,34);
     text(`${formatHeight(frame.elevation, units)} · DEM elevation`,570,1780,28);

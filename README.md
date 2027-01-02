@@ -129,3 +129,5 @@ See [ROADMAP.md](ROADMAP.md) for the numbered checklist, [CHANGELOG.md](CHANGELO
 ## Measurement units
 
 Imperial (miles and feet) is the default. Use the **Units** menu to switch to metric (kilometers and meters); the browser remembers your choice. Route statistics, elevation profiles, photo placement, inspection and film captions share this preference. A video keeps the units selected when rendering starts; render again to change an existing video. Source coordinates and geographic calculations retain their original units internally.
+
+Photo moments now appear as compact trail-anchored cards with a connecting line and a smooth lift/fade. Load the example photos and select **Preview photo moment** to inspect one, or play the route to see the reveal. The generated example MP4 includes this treatment too.

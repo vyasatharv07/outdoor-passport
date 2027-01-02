@@ -7,6 +7,7 @@ import { Icon } from './components/Icon';
 import { useUnits } from './preferences/UnitsContext';
 import { distanceValue, distanceUnit, heightValue, heightUnit, formatDistance, formatHeight } from './preferences/units';
 import { ExampleFilm } from './components/ExampleFilm';
+import type { TerrainScene } from './rendering/TerrainScene';
 import { PhotoStudio } from './components/PhotoStudio';
 import { PlaybackControls } from './components/PlaybackControls';
 import { saveAngle, validAngle, type CameraAngle } from './timeline/cameraAngles';
@@ -33,6 +34,7 @@ export default function App() {
     try { localStorage.setItem('half-dome-camera-angles-v1', JSON.stringify(cameraAngles)); setAngleStorageFailed(false); }
     catch { setAngleStorageFailed(true); }
   }, [cameraAngles]);
+  const [scene, setScene] = useState<TerrainScene | null>(null);
   const [sceneReady, setSceneReady] = useState(false);
   const [inspection, setInspection] = useState<Inspection | null>(null);
   const [command, setCommand] = useState<ViewCommand>({ type: 'overview', sequence: 0 });
@@ -81,7 +83,7 @@ export default function App() {
 
       <div className="study-area">
         <section ref={mapHost} className="map-section" aria-label="Terrain study">
-          {dataset ? <TerrainViewer data={dataset.data} grid={dataset.grid} settings={settings} command={command} onInspection={onInspection} filmTime={playback.time} onInteraction={playback.pause} onReadyChange={setSceneReady} cameraAngles={cameraAngles} onSaveAngle={onSaveAngle} onManualCameraChange={setManualCamera}/> : <div className="dataset-status" role={error ? 'alert' : 'status'}><Icon name="mountain" size={40}/><p>{error ?? 'Preparing your terrain study…'}</p>{error && <button className="primary-button" onClick={() => location.reload()}>Try again</button>}</div>}
+          {dataset ? <TerrainViewer onScene={setScene} data={dataset.data} grid={dataset.grid} settings={settings} command={command} onInspection={onInspection} filmTime={playback.time} onInteraction={playback.pause} onReadyChange={setSceneReady} cameraAngles={cameraAngles} onSaveAngle={onSaveAngle} onManualCameraChange={setManualCamera}/> : <div className="dataset-status" role={error ? 'alert' : 'status'}><Icon name="mountain" size={40}/><p>{error ?? 'Preparing your terrain study…'}</p>{error && <button className="primary-button" onClick={() => location.reload()}>Try again</button>}</div>}
           <div className="view-toolbar" aria-label="Camera views"><button onClick={() => sendView('overview')} title="Fit the terrain"><Icon name="expand" size={17}/>Overview</button><button onClick={() => sendView('top')} title="Look straight down"><Icon name="layers" size={17}/>Top down</button><button onClick={() => sendView('summit')} title="Inspect Half Dome"><Icon name="mountain" size={18}/>Summit</button></div>
           <div className="layer-panel"><div className="panel-heading"><Icon name="layers" size={16}/><h2>Field layers</h2></div><div className="surface-options" role="group" aria-label="Terrain surface">{(['imagery', 'relief', 'mesh'] as SurfaceMode[]).map(mode => <button key={mode} aria-pressed={settings.mode === mode} onClick={() => update('mode', mode)}>{mode === 'imagery' ? 'Aerial' : mode === 'relief' ? 'Relief' : 'Mesh'}</button>)}</div>
             <label className="toggle-row"><span>Trail route</span><input type="checkbox" checked={settings.routeVisible} onChange={e => update('routeVisible', e.target.checked)}/><span className="toggle" aria-hidden="true"/></label>
@@ -95,7 +97,7 @@ export default function App() {
 
         {data && <PlaybackControls points={data.route.points} playback={playback} ready={sceneReady} cameraAngles={cameraAngles} onSaveAngle={() => { playback.pause(); sendView('save-angle'); }} onRemoveAngle={time => setCameraAngles(all => all.filter(a => a.time !== time))} angleStorageFailed={angleStorageFailed} manualCamera={manualCamera} onResumeCamera={() => sendView('follow')}/>}
         {dataset && <ExampleFilm data={dataset.data} grid={dataset.grid} pause={playback.pause}/>}
-        {data && <PhotoStudio data={data} time={playback.time} pause={playback.pause} seek={playback.seek} previewHost={mapHost.current}/>}
+        {data && <PhotoStudio scene={scene} data={data} time={playback.time} pause={playback.pause} seek={playback.seek} previewHost={mapHost.current}/>}
         <div className="below-map">{data && <ElevationProfile points={data.route.points} onSelect={index => { playback.pause(); sendView('point', index); }}/>}<section className="validation-summary"><span className="eyebrow">GROUND CHECK</span><h2>Aligned. Ready to inspect.</h2><p>Common coordinates. Connected trail.<br/>Real-world accuracy still needs review.</p><button onClick={() => setDialog('checks')}>View accuracy checks <Icon name="arrow" size={17}/></button></section></div>
         <footer className="study-footer"><span><span className="status-dot"/> LOCAL ASSETS · NO LIVE MAP REQUESTS</span><button onClick={() => setDialog('sources')}>Sources & limitations <Icon name="info" size={14}/></button><span className="footer-step">STEP 03 / 12</span></footer>
       </div>

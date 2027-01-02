@@ -19,3 +19,7 @@ The browser loads only bundled local assets. There is no backend or persistent p
 ## Measurement presentation
 
 `preferences/units.ts` converts meters to miles/feet or kilometers/meters only at the presentation boundary. The React units provider defaults to imperial and saves the choice in localStorage, with a session-only fallback when storage is unavailable. Terrain, snapping, camera and timeline calculations remain in meters. Film composition receives a unit-system snapshot so a preference change during encoding cannot mix units within a video.
+
+## Trail-anchored photo cards
+
+`TerrainScene.projectTrailPoint` maps the photo’s snapped terrain location through the active camera into screen pixels. `PhotoMoment` updates its card and SVG connector when that scene renders, without a separate animation loop or React state update per projection. `momentLayout` and `momentReveal` supply bounds and deterministic film-time easing to both preview and canvas export. Off-screen anchors hide their cards. Personal photo placement remains unchanged; demo associations remain explicitly illustrative.
